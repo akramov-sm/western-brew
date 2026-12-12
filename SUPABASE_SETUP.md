@@ -19,7 +19,7 @@
 1. Откройте приложение **Терминал** и выполните (команда копирует весь SQL в буфер обмена):
 
 ```bash
-cd /Users/zukhro/Desktop/SkillQuest/AI-Workspace && cat supabase/migrations/*.sql supabase/seed.sql | LC_CTYPE=UTF-8 pbcopy
+cd путь/к/western-brew && cat supabase/migrations/*.sql supabase/seed.sql | LC_CTYPE=UTF-8 pbcopy
 ```
 
 2. В Supabase в меню слева нажмите **SQL Editor**.
@@ -33,7 +33,7 @@ cd /Users/zukhro/Desktop/SkillQuest/AI-Workspace && cat supabase/migrations/*.sq
 1. В Терминале создайте файл настроек и откройте его:
 
 ```bash
-cd /Users/zukhro/Desktop/SkillQuest/AI-Workspace && cp -n .env.example .env.local; open -e .env.local
+cd путь/к/western-brew && cp -n .env.example .env.local; open -e .env.local
 ```
 
 2. В Supabase нажмите **Connect** вверху страницы и скопируйте **Project URL**. Вставьте после `NEXT_PUBLIC_SUPABASE_URL=`.
