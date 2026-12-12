@@ -4,7 +4,7 @@
 
 ## 0. Среда
 - [x] Документация и собственные Skills
-- [ ] Сторонние Skills (см. `SKILLS_REPORT.md`)
+- [x] Сторонние Skills (см. `SKILLS_REPORT.md`)
 - [ ] Node.js 24 LTS, GitHub CLI
 - [ ] Подтвердить допущения из `PROJECT_SPEC.md`
 
