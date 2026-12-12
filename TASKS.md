@@ -49,11 +49,11 @@
 ## PHASE 7 — AI & Telegram
 - [x] Помощник по меню на Gemini (`/assistant`): только чтение меню, заказ и бронь гость подтверждает сам
 - [x] Mini App: открытие внутри Telegram, кнопка «Назад», вход с проверкой подписи на сервере
-- [ ] Вход из Telegram проверить вживую: нужен `SUPABASE_SECRET_KEY` и публичный адрес (после деплоя)
+- [x] Вход из Telegram проверен вживую
 - [ ] Уведомления персоналу в Telegram
 
 ## PHASE 8 — QA & Deploy
 - [x] Свежая сборка из GitHub, npm audit, доступность и ширина 375px, robots.txt, sitemap, заголовок frame-ancestors
 - [x] Публикация на Vercel: https://western-brew-qqrm.vercel.app
-- [x] Кнопка «Меню» у бота открывает сайт (вход из Telegram вживую не проверен)
+- [x] Кнопка «Меню» у бота открывает сайт; вход из Telegram проверен владельцем
 - [ ] Playwright e2e и замер производительности
