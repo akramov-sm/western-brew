@@ -42,3 +42,7 @@ supabase/migrations/   PHASE 3
 | @playwright/test | 1.66.0 | |
 
 Версии сверены с реестром npm 2026-12-12. Совместимость проверена по `peerDependencies` и `engines`, без установки. Framer Motion, Redux и UI-киты не нужны.
+
+## Источник меню
+
+С настроенным Supabase меню читается из базы (`src/features/menu/menu-database.ts`), страницы обновляются не чаще раза в 60 секунд. Без ключей сборка берёт `data/menu`. Фото пока берутся из `public/images/menu`; загрузка через Storage появится с админкой. SQL копируйте с `LC_CTYPE=UTF-8 pbcopy`.
