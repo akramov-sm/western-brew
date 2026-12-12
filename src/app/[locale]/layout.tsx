@@ -23,10 +23,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
-  const links = (["about", "menu", "reserve", "contacts"] as const).map((id) => ({
-    href: `/${locale}#${id}`,
-    label: t.nav[id],
-  }));
+  const links = [
+    { href: `/${locale}/menu`, label: t.nav.menu },
+    { href: `/${locale}/about`, label: t.nav.about },
+    { href: `/${locale}#reserve`, label: t.nav.reserve },
+    { href: `/${locale}/contacts`, label: t.nav.contacts },
+  ];
 
   return (
     <html lang={locale} className={manrope.variable} data-scroll-behavior="smooth">

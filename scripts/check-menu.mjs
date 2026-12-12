@@ -30,6 +30,23 @@ for (const row of rows) {
   names.set(name, [...(names.get(name) ?? []), `${category} ${price}`]);
 }
 
+const dictionary = new Set(
+  readFileSync(new URL("../data/menu/ingredients.psv", import.meta.url), "utf8")
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((line) => line.split("|"))
+    .filter((parts) => parts.length === 3 && parts.every(Boolean))
+    .map(([ru]) => ru),
+);
+const untranslated = new Set(
+  rows
+    .flatMap((row) => (row[3] ?? "").split(", "))
+    .map((item) => item.toLowerCase())
+    .filter((item) => !dictionary.has(item)),
+);
+for (const item of untranslated) errors.push(`нет перевода ингредиента: ${item}`);
+
 for (const [category, count] of Object.entries(expected)) {
   if (counts[category] !== count) errors.push(`${category}: ${counts[category] ?? 0} вместо ${count}`);
 }

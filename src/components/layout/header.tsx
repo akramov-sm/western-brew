@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { containerClass } from "@/components/ui/section";
 import type { Locale } from "@/i18n/config";
@@ -32,6 +33,11 @@ export function Header({ locale, links, labels }: Props) {
   }, []);
 
   useEffect(() => {
+    // Закреплённые панели под шапкой поднимаются, когда она спрятана.
+    document.documentElement.toggleAttribute("data-header-hidden", hidden && !open);
+  }, [hidden, open]);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
@@ -51,14 +57,14 @@ export function Header({ locale, links, labels }: Props) {
       <div
         className={`${containerClass} flex items-center justify-between gap-2 transition-[height] duration-300 ${scrolled ? "h-16" : "h-[4.5rem]"}`}
       >
-        <a href={`/${locale}`} className="flex min-h-11 items-center whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">
+        <Link href={`/${locale}`} className="flex min-h-11 items-center whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">
           WESTERN BREW
-        </a>
+        </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="py-3 text-sm font-semibold hover:text-brass">
+            <Link key={link.href} href={link.href} className="py-3 text-sm font-semibold hover:text-brass">
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
@@ -80,9 +86,9 @@ export function Header({ locale, links, labels }: Props) {
       <nav id="mobile-nav" hidden={!open} className="border-t border-cream/15 lg:hidden">
         <div className={`${containerClass} flex flex-col py-3`}>
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="py-3 font-semibold">
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="py-3 font-semibold">
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
       </nav>
