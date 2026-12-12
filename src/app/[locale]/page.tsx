@@ -11,15 +11,15 @@ import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 const heading = "text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight";
-const featuredNames = ["Tomahawk Steak", "Western Signature Burger", "Western Sunset"];
+const featuredSlugs = ["tomahawk-steak", "western-signature-burger", "western-sunset"];
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
-  const menu = getMenu(locale);
+  const [menu, categories] = await Promise.all([getMenu(locale), getCategories(locale)]);
   const signature = menu.find((item) => item.isPreOrder);
-  const featured = menu.filter((item) => featuredNames.includes(item.name));
+  const featured = menu.filter((item) => featuredSlugs.includes(item.slug));
 
   return (
     <>
@@ -80,7 +80,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <h2 className={heading}>{t.menu.title}</h2>
           <p className="mt-4 max-w-prose text-muted">{t.menu.lead}</p>
           <ul className="mt-10 grid gap-x-16 md:grid-cols-2">
-            {getCategories(locale).map((category) => (
+            {categories.map((category) => (
               <li key={category.slug} className="border-b border-walnut/20">
                 <Link href={`/${locale}/menu#${category.slug}`} className="flex min-h-14 items-baseline justify-between gap-4 py-4 hover:underline">
                   <span className="text-xl font-bold">{category.name}</span>

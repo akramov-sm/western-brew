@@ -19,7 +19,7 @@
 1. Откройте приложение **Терминал** и выполните (команда копирует весь SQL в буфер обмена):
 
 ```bash
-cd /Users/zukhro/Desktop/SkillQuest/AI-Workspace && cat supabase/migrations/*.sql supabase/seed.sql | pbcopy
+cd /Users/zukhro/Desktop/SkillQuest/AI-Workspace && cat supabase/migrations/*.sql supabase/seed.sql | LC_CTYPE=UTF-8 pbcopy
 ```
 
 2. В Supabase в меню слева нажмите **SQL Editor**.

@@ -16,7 +16,8 @@ export default async function MenuPage({ params }: PageProps<"/[locale]/menu">) 
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { menu, menuPage, dish, signature } = getDictionary(locale);
-  const props = { items: getMenu(locale), categories: getCategories(locale), locale, t: { menuPage, dish, signature } };
+  const [items, categories] = await Promise.all([getMenu(locale), getCategories(locale)]);
+  const props = { items, categories, locale, t: { menuPage, dish, signature } };
 
   return (
     <>

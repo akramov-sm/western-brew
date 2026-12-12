@@ -12,24 +12,25 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 type Props = PageProps<"/[locale]/menu/[slug]">;
 
-export const dynamicParams = false;
-export const generateStaticParams = () => getMenu("en").map(({ slug }) => ({ slug }));
+// Новые позиции из базы получают страницу без пересборки сайта.
+export const dynamicParams = true;
+export const generateStaticParams = async () => (await getMenu("en")).map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const item = getMenu(locale).find((entry) => entry.slug === slug);
+  const item = (await getMenu(locale)).find((entry) => entry.slug === slug);
   return item ? { title: `${item.name} — WESTERN BREW`, description: item.ingredients } : {};
 }
 
 export default async function DishPage({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
-  const menu = getMenu(locale);
+  const [menu, categories] = await Promise.all([getMenu(locale), getCategories(locale)]);
   const item = menu.find((entry) => entry.slug === slug);
   if (!item) notFound();
   const t = getDictionary(locale);
-  const category = getCategories(locale).find((entry) => entry.slug === item.category);
+  const category = categories.find((entry) => entry.slug === item.category);
   const related = menu.filter((entry) => entry.category === item.category && entry.slug !== item.slug).slice(0, 3);
   const facts = [
     { term: t.dish.size, value: item.size || t.dish.notConfirmed },

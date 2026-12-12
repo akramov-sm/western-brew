@@ -3,12 +3,9 @@ import { join } from "node:path";
 import { cache } from "react";
 import type { Locale } from "@/i18n/config";
 import meta from "../../../data/menu/meta.json";
+import { loadDatabaseCatalog } from "./menu-database";
 import { slugify } from "./slug";
-import type { Category, MenuItem } from "./types";
-
-// До PHASE 3 меню читается на сервере из data/menu; затем источником станет база.
-const categoryNames: Record<string, Record<Locale, string>> = meta.categories;
-const donenessItems = new Set(meta.donenessItems);
+import type { Catalog, Category, MenuItem } from "./types";
 
 const readRows = (name: string) =>
   readFileSync(join(process.cwd(), "data/menu", name), "utf8")
@@ -17,34 +14,52 @@ const readRows = (name: string) =>
     .slice(1)
     .map((line) => line.split("|"));
 
-export const getCategories = (locale: Locale): Category[] =>
-  Object.entries(categoryNames).map(([slug, names]) => ({ slug, name: names[locale] }));
-
-export const getMenu = cache((locale: Locale): MenuItem[] => {
-  const translations = new Map(readRows("ingredients.psv").map(([ru = "", uz = "", en = ""]) => [ru, { ru, uz, en }]));
+// Меню из data/menu: только для сборки без настроенного Supabase.
+function loadFileCatalog(): Catalog {
+  const translations = new Map(readRows("ingredients.psv").map(([ru = "", uz = "", en = ""]) => [ru, { uz, en }]));
+  const donenessItems = new Set(meta.donenessItems);
   const used = new Set<string>();
 
-  return readRows("menu-source.psv").map(([category = "", , name = "", ingredients = "", size = "", price = ""]) => {
-    const base = slugify(name);
-    const slug = used.has(base) ? `${base}-${category}` : base;
-    used.add(slug);
+  const items = readRows("menu-source.psv").map(
+    ([category = "", , name = "", ingredients = "", size = "", price = ""]) => {
+      const base = slugify(name);
+      const slug = used.has(base) ? `${base}-${category}` : base;
+      used.add(slug);
 
-    const list = ingredients
-      .split(", ")
-      .map((item) => (locale === "ru" ? item : (translations.get(item.toLowerCase())?.[locale] ?? item)))
-      .join(", ");
-    const image = `/images/menu/${slug}.jpg`;
+      return {
+        slug,
+        category,
+        name: { ru: name, uz: name, en: name },
+        ingredients: ingredients.split(", ").map((ru) => ({ ru, ...translations.get(ru.toLowerCase()) })),
+        size,
+        priceUzs: Number(price),
+        isPreOrder: name === meta.preOrderItem,
+        hasDoneness: donenessItems.has(name),
+      };
+    },
+  );
+
+  return { categories: Object.entries(meta.categories).map(([slug, name]) => ({ slug, name })), items };
+}
+
+// Если Supabase настроен, но недоступен, ошибка не скрывается файлом со старыми ценами.
+const getCatalog = cache(async () => (await loadDatabaseCatalog()) ?? loadFileCatalog());
+
+export const getCategories = async (locale: Locale): Promise<Category[]> =>
+  (await getCatalog()).categories.map(({ slug, name }) => ({ slug, name: name[locale] }));
+
+export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
+  const { items } = await getCatalog();
+
+  return items.map((item) => {
+    const list = item.ingredients.map((ingredient) => ingredient[locale] || ingredient.ru).join(", ");
+    const image = `/images/menu/${item.slug}.jpg`;
 
     return {
-      slug,
-      category,
-      name,
+      ...item,
+      name: item.name[locale],
       ingredients: list.charAt(0).toUpperCase() + list.slice(1),
-      size,
-      priceUzs: Number(price),
       image: existsSync(join(process.cwd(), "public", image)) ? image : null,
-      isPreOrder: name === meta.preOrderItem,
-      hasDoneness: donenessItems.has(name),
     };
   });
 });
