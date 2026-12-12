@@ -52,18 +52,5 @@
 | webapp-testing | дублирует playwright-cli |
 | web-design-guidelines, composition-patterns, web-quality performance | пересекаются с выбранными |
 
-## Проверки среды
-| Проверка | Результат |
-|---|---|
-| Структура и документы | созданы |
-| Дубли среди установленных | нет |
-| Секреты | в `.env.example` только пустые значения и localhost |
-| Зависимости | не устанавливались; версии сверены с npm (см. `ARCHITECTURE.md`) |
-| SQL-схема | на сервере не выполнялась |
-| lint, typecheck, build | неприменимо: кода нет, Node.js не установлен |
-
-## Вручную
-1. Установить Node.js 24 LTS и GitHub CLI.
-2. Подтвердить оставшиеся допущения в `PROJECT_SPEC.md`.
-3. Открывать Claude Code в папке `AI-Workspace`, чтобы Skills и `CLAUDE.md` подхватывались.
-4. Создать проекты Supabase, Vercel и Telegram-бота (на этапах из `TASKS.md`).
+## Состояние после PHASE 1
+Node.js 24.24.0 установлен в `~/.local`. `npm run check` (меню, lint, typecheck, build) проходит. GitHub CLI не установлен. SQL-схема не выполнялась.

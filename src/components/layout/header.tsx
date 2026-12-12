@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { containerClass } from "@/components/ui/section";
+import type { Locale } from "@/i18n/config";
+import { LocaleSwitcher } from "./locale-switcher";
+
+type Props = {
+  locale: Locale;
+  links: { href: string; label: string }[];
+  labels: { open: string; close: string; language: string };
+};
+
+export function Header({ locale, links, labels }: Props) {
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+  const lastY = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // Мелкие колебания прокрутки не должны дёргать шапку.
+      if (Math.abs(y - lastY.current) < 8) return;
+      setHidden(y > lastY.current && y > 240);
+      lastY.current = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const solid = scrolled || open;
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-header text-cream transition-[translate,background-color,box-shadow] duration-300 focus-within:translate-y-0 ${
+        solid ? "bg-espresso/90 shadow-lg shadow-black/25 backdrop-blur-md" : "bg-transparent"
+      } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
+    >
+      <div
+        className={`${containerClass} flex items-center justify-between gap-2 transition-[height] duration-300 ${scrolled ? "h-16" : "h-[4.5rem]"}`}
+      >
+        <a href={`/${locale}`} className="flex min-h-11 items-center whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">
+          WESTERN BREW
+        </a>
+        <nav className="hidden items-center gap-8 lg:flex">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} className="py-3 text-sm font-semibold hover:text-brass">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <LocaleSwitcher current={locale} label={labels.language} />
+          <button
+            type="button"
+            className="grid size-11 place-items-center lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? labels.close : labels.open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"} />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" hidden={!open} className="border-t border-cream/15 lg:hidden">
+        <div className={`${containerClass} flex flex-col py-3`}>
+          {links.map((link) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="py-3 font-semibold">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+  );
+}
