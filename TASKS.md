@@ -22,7 +22,7 @@
 
 ## PHASE 3 — Backend
 - [x] Миграции, RLS, Storage, seed, серверные функции, предзаказы (проверены локально: `npm run db:test`)
-- [ ] Проект Supabase и применение SQL (`SUPABASE_SETUP.md`)
+- [x] Проект Supabase `western-brew`: SQL применён, меню и права гостя проверены через REST
 - [ ] Подключение сайта к базе, Auth (нужны ключи и решение о способе входа)
 
 ## PHASE 4 — Orders & Delivery
