@@ -186,5 +186,34 @@ await check("персонал ведёт бронь, клиент не може�
   await db.query("insert into public.delivery_slots (starts_at, ends_at, capacity) values ($1, $2, 3)", [later(8), later(9)]);
 });
 
+await check("admin: блюдо, персонал, промокод", async () => {
+  await admin();
+  const category = await one("select id from public.menu_categories where slug = 'soups'");
+  await db.query("update auth.users set email = 'bob@test.local' where id = $1", [bob]);
+  await db.query("insert into public.promotions (code, percent, starts_at, ends_at, max_uses) values ('TEST10', 10, $1, $2, 1)", [later(-1), later(24)]);
+  const save = (price) =>
+    one("select public.admin_save_item(null, 'test-soup', $1, $2::jsonb, $3::jsonb, 300, 'ml', $4)", [
+      category, JSON.stringify({ ru: "Суп", uz: "", en: "Test Soup" }), JSON.stringify([{ ru: "вода" }]), price,
+    ]);
+  await as(chef);
+  await fails(save(1000), "forbidden");
+  await fails(db.query("select * from public.admin_customers()"), "forbidden");
+  await as(boss);
+  const soup = await save(40000);
+  assert.equal(await one("select name from public.menu_item_translations where item_id = $1 and locale = 'uz'", [soup]), "Test Soup");
+  await db.query("select public.admin_set_staff('BOB@test.local', true)");
+  assert.equal(await one("select is_staff from public.admin_customers() where user_id = $1", [bob]), true);
+  await as(alice);
+  const make = (promo) =>
+    one("select public.create_order('pickup', $1::jsonb, 'G', '1', $2, p_promo => $3)", [
+      JSON.stringify([{ item_id: soup, qty: 1 }]), randomUUID(), promo,
+    ]);
+  const id = await make("test10");
+  assert.equal(Number(await one("select total_uzs from public.orders where id = $1", [id])), 36000);
+  await fails(make("TEST10"), "promo_invalid");
+  await db.query("select public.set_order_status($1, 'cancelled')", [id]);
+  await make("TEST10");
+});
+
 console.log(`пройдено проверок: ${passed}`);
 await db.close();

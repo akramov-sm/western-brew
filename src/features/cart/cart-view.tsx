@@ -65,6 +65,7 @@ function Checkout({ locale, lines, items }: Props & { lines: CartLine[] }) {
       p_slot: type === "delivery" ? text("slot") : null,
       p_address: type === "delivery" ? text("address") : null,
       p_comment: text("comment"),
+      ...(text("promo") ? { p_promo: text("promo") } : {}),
     };
     const body = JSON.stringify(order);
     if (request.current.body !== body) request.current = { body, key: crypto.randomUUID() };
@@ -127,6 +128,10 @@ function Checkout({ locale, lines, items }: Props & { lines: CartLine[] }) {
       <label className="block font-semibold">
         {t.comment}
         <input name="comment" maxLength={500} className={inputClass} />
+      </label>
+      <label className="block font-semibold">
+        {t.promo}
+        <input name="promo" maxLength={30} className={inputClass} />
       </label>
       <p className="text-sm text-muted">{t.payment}</p>
       <p role="alert" className="font-semibold text-walnut">{message}</p>

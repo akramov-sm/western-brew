@@ -6,16 +6,22 @@ import { useRoles } from "@/features/account/use-roles";
 import { useSession } from "@/features/account/use-session";
 import type { Locale } from "@/i18n/config";
 import { MenuAdmin, Slots, Tables } from "./catalog";
+import { FeedbackAdmin, Promos } from "./engage";
+import { Customers, Dashboard } from "./people";
 import { Orders, PreOrders, Reservations } from "./queues";
 import { small } from "./ui";
 
 const tabs = [
+  { name: "Обзор", View: Dashboard, adminOnly: true },
   { name: "Заказы", View: Orders, adminOnly: false },
   { name: "Предзаказы", View: PreOrders, adminOnly: false },
   { name: "Брони", View: Reservations, adminOnly: false },
+  { name: "Отзывы", View: FeedbackAdmin, adminOnly: false },
   { name: "Меню и цены", View: MenuAdmin, adminOnly: true },
   { name: "Доставка", View: Slots, adminOnly: true },
   { name: "Столы", View: Tables, adminOnly: true },
+  { name: "Промокоды", View: Promos, adminOnly: true },
+  { name: "Клиенты и персонал", View: Customers, adminOnly: true },
 ];
 
 export function AdminView({ locale }: { locale: Locale }) {

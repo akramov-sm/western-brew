@@ -4,18 +4,14 @@ import { useState, type FormEvent } from "react";
 import { formatPrice } from "@/i18n/format";
 import { getSupabase } from "@/lib/supabase";
 import { formatDateTime, toIso } from "@/lib/time";
+import { currentPrice as price, DishForm, type AdminItem as Item } from "./dishes";
 import { field, Panel, small } from "./ui";
 import { useRows } from "./use-rows";
 
-type Item = {
-  id: string; slug: string; is_available: boolean;
-  menu_item_translations: { locale: string; name: string }[];
-  menu_item_prices: { id: number; price_uzs: number; valid_from: string }[];
-};
 type Slot = { id: string; starts_at: string; ends_at: string; capacity: number; booked: number; is_active: boolean };
 type Table = { id: string; number: number; capacity: number; min_guests: number; is_active: boolean; restaurant_zones: { code: string } | null };
 
-const loadItems = () => getSupabase().from("menu_items").select("id,slug,is_available,menu_item_translations(locale,name),menu_item_prices(id,price_uzs,valid_from)").is("archived_at", null).order("slug");
+const loadItems = () => getSupabase().from("menu_items").select("id,slug,is_available,category_id,portion_value,portion_unit,menu_item_translations(locale,name),menu_item_prices(id,price_uzs,valid_from),menu_item_ingredients(position,name)").is("archived_at", null).order("slug");
 const loadSlots = () => getSupabase().from("delivery_slots").select("*").gt("ends_at", new Date().toISOString()).order("starts_at");
 const loadTables = () => getSupabase().from("restaurant_tables").select("id,number,capacity,min_guests,is_active,restaurant_zones(code)").order("number");
 
@@ -26,21 +22,30 @@ const values = (event: FormEvent<HTMLFormElement>) => {
 
 export function MenuAdmin() {
   const { rows, run, ...panel } = useRows<Item>(loadItems);
+  // "new" — форма нового блюда, иначе id редактируемого.
+  const [editing, setEditing] = useState<string>();
+  const [saved, setSaved] = useState("");
+  const done = (message: string) => {
+    setEditing(undefined);
+    setSaved(message);
+    void panel.reload();
+  };
   const [query, setQuery] = useState("");
   const name = (item: Item) => item.menu_item_translations.find((entry) => entry.locale === "en")?.name ?? item.slug;
-  const price = (item: Item) =>
-    [...item.menu_item_prices].sort((a, b) => Date.parse(b.valid_from) - Date.parse(a.valid_from) || b.id - a.id)[0]?.price_uzs ?? 0;
   const found = rows?.filter((item) => name(item).toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
     <Panel rows={rows} {...panel}>
       <p className="my-3 text-sm text-muted">Изменения появляются на сайте примерно через минуту.</p>
+      <p role="status" className="font-semibold">{saved}</p>
+      {editing === "new" ? <DishForm onDone={done} /> : <button type="button" className={`${small} mb-3 mr-3`} onClick={() => setEditing("new")}>Новое блюдо</button>}
       <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Поиск блюда" placeholder="Поиск блюда" className={`${field} w-full max-w-sm`} />
       <ul className="mt-4">
         {found?.slice(0, 30).map((item) => (
           <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-walnut/20 py-3">
             <span className="font-bold">{name(item)}{!item.is_available && " · скрыто"}</span>
             <span className="flex flex-wrap items-center gap-2">
+              <button type="button" className={small} onClick={() => setEditing(item.id)}>Изменить</button>
               <form
                 key={price(item)}
                 className="flex gap-2"
@@ -58,6 +63,7 @@ export function MenuAdmin() {
                 {item.is_available ? "Скрыть" : "Вернуть"}
               </button>
             </span>
+            {editing === item.id && <div className="w-full"><DishForm item={item} onDone={done} /></div>}
           </li>
         ))}
       </ul>

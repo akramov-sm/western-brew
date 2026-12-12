@@ -80,6 +80,7 @@ export const en: Dictionary = {
     ],
   },
   shop: {
+    promo: "Promo code",
     add: "Add to cart",
     cart: "Cart",
     account: "Account",
@@ -116,7 +117,7 @@ export const en: Dictionary = {
     genericError: "Something went wrong. Please try again.",
     statuses: { new: "New", preparing: "Preparing", ready: "Ready", delivered: "Delivered", cancelled: "Cancelled" },
     authErrors: { invalid_credentials: "Wrong email or password.", email_not_confirmed: "Confirm your email via the link first.", user_already_exists: "This account already exists.", over_email_send_rate_limit: "Too many emails. Try again later.", email_address_not_authorized: "We can't send email to this address yet.", weak_password: "The password is too weak." },
-    orderErrors: { item_unavailable: "One of the items is unavailable.", slot_unavailable: "This time is taken. Refresh the page.", contact_required: "Enter your name and phone." },
+    orderErrors: { promo_invalid: "This promo code is not valid.", item_unavailable: "One of the items is unavailable.", slot_unavailable: "This time is taken. Refresh the page.", contact_required: "Enter your name and phone." },
   },
   booking: {
     demo: "Demo floor plan: real tables and opening hours are not confirmed yet. Please check your booking with the restaurant before visiting.",
@@ -140,6 +141,16 @@ export const en: Dictionary = {
     cancel: "Cancel",
     errors: { no_tables_available: "No suitable table is free at that time.", time_in_past: "Choose a time in the future.", contact_required: "Enter your name and phone.", invalid_guests: "Check the number of guests.", cannot_cancel: "This booking can no longer be cancelled.", cannot_reschedule: "This booking can't be moved.", too_early: "Pre-orders need at least 6 hours.", item_unavailable: "The dish is unavailable.", interval_closed: "Pre-orders are closed for that time.", interval_full: "No portions left for that time.", pre_order_disabled: "Pre-ordering is switched off." },
     statuses: { pending: "Pending", confirmed: "Confirmed", seated: "Seated", completed: "Completed", cancelled: "Cancelled", no_show: "No show", pending_confirmation: "Pending confirmation", in_preparation: "In preparation", ready: "Ready", served: "Served" },
+  },
+  feedback: {
+    title: "Your feedback",
+    about: "About",
+    rating: "Rating",
+    message: "Message",
+    send: "Send",
+    thanks: "Thank you for your feedback!",
+    reply: "Restaurant reply",
+    categories: { food: "Food", service: "Service", delivery: "Delivery", booking: "Booking", other: "Other" },
   },
   footer: { note: "Restaurant concept. Prices and recipes are preliminary." },
 };

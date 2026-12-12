@@ -80,6 +80,7 @@ export const uz: Dictionary = {
     ],
   },
   shop: {
+    promo: "Promokod",
     add: "Savatga",
     cart: "Savat",
     account: "Kabinet",
@@ -116,7 +117,7 @@ export const uz: Dictionary = {
     genericError: "Amalga oshmadi. Qayta urinib ko‘ring.",
     statuses: { new: "Yangi", preparing: "Tayyorlanmoqda", ready: "Tayyor", delivered: "Topshirildi", cancelled: "Bekor qilindi" },
     authErrors: { invalid_credentials: "Email yoki parol noto‘g‘ri.", email_not_confirmed: "Avval xatdagi havola orqali emailni tasdiqlang.", user_already_exists: "Bunday akkaunt mavjud.", over_email_send_rate_limit: "Juda ko‘p xat. Keyinroq urinib ko‘ring.", email_address_not_authorized: "Bu manzilga hozircha xat yuborib bo‘lmaydi.", weak_password: "Parol juda oddiy." },
-    orderErrors: { item_unavailable: "Taomlardan biri hozir mavjud emas.", slot_unavailable: "Bu vaqt band. Sahifani yangilang.", contact_required: "Ism va telefonni kiriting." },
+    orderErrors: { promo_invalid: "Promokod amal qilmaydi.", item_unavailable: "Taomlardan biri hozir mavjud emas.", slot_unavailable: "Bu vaqt band. Sahifani yangilang.", contact_required: "Ism va telefonni kiriting." },
   },
   booking: {
     demo: "Namunaviy zal sxemasi: haqiqiy stollar va ish vaqti hali tasdiqlanmagan. Tashrifdan oldin bronni restorandan aniqlang.",
@@ -140,6 +141,16 @@ export const uz: Dictionary = {
     cancel: "Bekor qilish",
     errors: { no_tables_available: "Bu vaqtga mos bo‘sh stol yo‘q.", time_in_past: "Kelajakdagi vaqtni tanlang.", contact_required: "Ism va telefonni kiriting.", invalid_guests: "Mehmonlar sonini tekshiring.", cannot_cancel: "Bu bronni bekor qilib bo‘lmaydi.", cannot_reschedule: "Bu bronni ko‘chirib bo‘lmaydi.", too_early: "Buyurtma kamida 6 soat oldin beriladi.", item_unavailable: "Taom hozir mavjud emas.", interval_closed: "Bu vaqtga buyurtma yopilgan.", interval_full: "Bu vaqtga porsiyalar qolmagan.", pre_order_disabled: "Oldindan buyurtma vaqtincha o‘chirilgan." },
     statuses: { pending: "Tasdiq kutilmoqda", confirmed: "Tasdiqlangan", seated: "Mehmonlar stolda", completed: "Yakunlangan", cancelled: "Bekor qilingan", no_show: "Kelmadi", pending_confirmation: "Tasdiq kutilmoqda", in_preparation: "Tayyorlanmoqda", ready: "Tayyor", served: "Berildi" },
+  },
+  feedback: {
+    title: "Fikringiz",
+    about: "Nima haqida",
+    rating: "Baho",
+    message: "Xabar",
+    send: "Yuborish",
+    thanks: "Fikringiz uchun rahmat!",
+    reply: "Restoran javobi",
+    categories: { food: "Taom", service: "Xizmat", delivery: "Yetkazib berish", booking: "Bron", other: "Boshqa" },
   },
   footer: { note: "Restoran konsepti. Narxlar va tarkib dastlabki." },
 };

@@ -9,6 +9,7 @@ import { getSupabase, isShopEnabled } from "@/lib/supabase";
 import { AuthForm } from "./auth-form";
 import { buttonClass } from "./fields";
 import { MyBookings } from "./my-bookings";
+import { MyFeedback } from "./my-feedback";
 import { useRoles } from "./use-roles";
 import { useSession } from "./use-session";
 
@@ -108,6 +109,7 @@ export function AccountView({ locale }: { locale: Locale }) {
       </div>
       <Orders key={session.user.id} locale={locale} userId={session.user.id} />
       <MyBookings key={`b-${session.user.id}`} locale={locale} userId={session.user.id} />
+      <MyFeedback key={`f-${session.user.id}`} locale={locale} userId={session.user.id} />
     </div>
   );
 }

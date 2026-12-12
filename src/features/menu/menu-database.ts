@@ -16,6 +16,7 @@ type ItemRow = {
   menu_item_translations: { locale: Locale; name: string }[];
   menu_item_ingredients: { position: number; name: { ru: string; uz?: string; en?: string } }[];
   menu_item_prices: { id: number; price_uzs: number; valid_from: string }[];
+  menu_item_images: { path: string; is_primary: boolean }[];
 };
 
 const itemColumns = [
@@ -24,6 +25,7 @@ const itemColumns = [
   "menu_item_translations(locale,name)",
   "menu_item_ingredients(position,name)",
   "menu_item_prices(id,price_uzs,valid_from)",
+  "menu_item_images(path,is_primary)",
 ].join(",");
 
 /** Возвращает null, если Supabase не настроен. */
@@ -57,6 +59,8 @@ export async function loadDatabaseCatalog(): Promise<Catalog | null> {
       const names = new Map(row.menu_item_translations.map((entry) => [entry.locale, entry.name]));
       const fallback = names.get("en") ?? row.slug;
 
+      const photo = row.menu_item_images.find((image) => image.is_primary);
+
       return {
         id: row.id,
         slug: row.slug,
@@ -67,6 +71,7 @@ export async function loadDatabaseCatalog(): Promise<Catalog | null> {
         priceUzs: price.price_uzs,
         isPreOrder: row.preorder_only,
         hasDoneness: row.supports_doneness,
+        photo: photo ? `${url}/storage/v1/object/public/menu/${photo.path}` : null,
       };
     });
 

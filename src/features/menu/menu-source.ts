@@ -52,7 +52,7 @@ export const getCategories = async (locale: Locale): Promise<Category[]> =>
 export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
   const { items } = await getCatalog();
 
-  return items.map((item) => {
+  return items.map(({ photo, ...item }) => {
     const list = item.ingredients.map((ingredient) => ingredient[locale] || ingredient.ru).join(", ");
     const image = `/images/menu/${item.slug}.jpg`;
 
@@ -60,7 +60,7 @@ export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
       ...item,
       name: item.name[locale],
       ingredients: list.charAt(0).toUpperCase() + list.slice(1),
-      image: existsSync(join(process.cwd(), "public", image)) ? image : null,
+      image: photo ?? (existsSync(join(process.cwd(), "public", image)) ? image : null),
     };
   });
 });

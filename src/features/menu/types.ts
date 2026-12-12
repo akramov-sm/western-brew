@@ -25,5 +25,6 @@ export type Catalog = {
   items: (Omit<MenuItem, "name" | "ingredients" | "image"> & {
     name: Localized;
     ingredients: { ru: string; uz?: string; en?: string }[];
+    photo?: string | null;
   })[];
 };

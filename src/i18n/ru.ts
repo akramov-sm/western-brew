@@ -78,6 +78,7 @@ export const ru = {
     ],
   },
   shop: {
+    promo: "Промокод",
     add: "В корзину",
     cart: "Корзина",
     account: "Кабинет",
@@ -114,7 +115,7 @@ export const ru = {
     genericError: "Не получилось. Попробуйте ещё раз.",
     statuses: { new: "Новый", preparing: "Готовится", ready: "Готов", delivered: "Выдан", cancelled: "Отменён" },
     authErrors: { invalid_credentials: "Неверный email или пароль.", email_not_confirmed: "Сначала подтвердите email по ссылке из письма.", user_already_exists: "Такой аккаунт уже есть.", over_email_send_rate_limit: "Слишком много писем. Попробуйте позже.", email_address_not_authorized: "На этот адрес пока нельзя отправить письмо.", weak_password: "Слишком простой пароль." },
-    orderErrors: { item_unavailable: "Одна из позиций сейчас недоступна.", slot_unavailable: "Это время уже занято. Обновите страницу.", contact_required: "Укажите имя и телефон." },
+    orderErrors: { promo_invalid: "Промокод не действует.", item_unavailable: "Одна из позиций сейчас недоступна.", slot_unavailable: "Это время уже занято. Обновите страницу.", contact_required: "Укажите имя и телефон." },
   },
   booking: {
     demo: "Демонстрационная схема зала: настоящие столы и часы работы ещё не подтверждены. Перед визитом уточните бронь у ресторана.",
@@ -138,6 +139,16 @@ export const ru = {
     cancel: "Отменить",
     errors: { no_tables_available: "Нет свободного подходящего стола на это время.", time_in_past: "Выберите время в будущем.", contact_required: "Укажите имя и телефон.", invalid_guests: "Проверьте число гостей.", cannot_cancel: "Эту бронь уже нельзя отменить.", cannot_reschedule: "Эту бронь нельзя перенести.", too_early: "Предзаказ принимается минимум за 6 часов.", item_unavailable: "Блюдо сейчас недоступно.", interval_closed: "На это время предзаказы закрыты.", interval_full: "На это время порции закончились.", pre_order_disabled: "Предзаказ временно отключён." },
     statuses: { pending: "Ждёт подтверждения", confirmed: "Подтверждена", seated: "Гости за столом", completed: "Завершена", cancelled: "Отменена", no_show: "Неявка", pending_confirmation: "Ждёт подтверждения", in_preparation: "Готовится", ready: "Готов", served: "Подан" },
+  },
+  feedback: {
+    title: "Ваш отзыв",
+    about: "О чём",
+    rating: "Оценка",
+    message: "Сообщение",
+    send: "Отправить",
+    thanks: "Спасибо за отзыв!",
+    reply: "Ответ ресторана",
+    categories: { food: "Еда", service: "Обслуживание", delivery: "Доставка", booking: "Бронирование", other: "Другое" },
   },
   footer: { note: "Концепт ресторана. Цены и состав блюд предварительные." },
 };
