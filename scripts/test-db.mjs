@@ -159,5 +159,12 @@ await check("статусы заказа и освобождение слота"
   assert.equal(await one("select booked from public.delivery_slots where id = $1", [slot]), 0);
 });
 
+await check("клиент отменяет свой новый заказ, самовывоз без слота", async () => {
+  await as(alice);
+  const id = await order([{ item_id: ribeye, qty: 1, doneness: null, note: null }], "pickup");
+  await db.query("select public.set_order_status($1, 'cancelled')", [id]);
+  assert.equal(await one("select status from public.orders where id = $1", [id]), "cancelled");
+});
+
 console.log(`пройдено проверок: ${passed}`);
 await db.close();

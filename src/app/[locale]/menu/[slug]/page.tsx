@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { containerClass, Section } from "@/components/ui/section";
+import { AddToCart } from "@/features/cart/add-to-cart";
 import { DishCard } from "@/features/menu/dish-card";
 import { DishPhoto } from "@/features/menu/dish-photo";
 import { getCategories, getMenu } from "@/features/menu/menu-source";
-import { donenessLevels } from "@/features/menu/types";
 import { isLocale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -60,17 +60,10 @@ export default async function DishPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              {item.hasDoneness && (
-                <>
-                  <h2 className="mt-8 font-bold">{t.dish.doneness}</h2>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {donenessLevels.map((level) => (
-                      <li key={level} className="rounded border border-cream/25 px-3 py-2 text-sm">
-                        {level}
-                      </li>
-                    ))}
-                  </ul>
-                </>
+              {!item.isPreOrder && (
+                <div className="mt-8">
+                  <AddToCart slug={item.slug} locale={locale} withDoneness={item.hasDoneness} />
+                </div>
               )}
               {item.isPreOrder && (
                 <div className="mt-8 border-l border-brass pl-5">

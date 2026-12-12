@@ -6,6 +6,7 @@ const REVALIDATE_SECONDS = 60;
 type Names = Record<Locale, string>;
 type CategoryRow = { slug: string; name: Names };
 type ItemRow = {
+  id: string;
   slug: string;
   portion_value: number | null;
   portion_unit: string | null;
@@ -18,7 +19,7 @@ type ItemRow = {
 };
 
 const itemColumns = [
-  "slug,portion_value,portion_unit,supports_doneness,preorder_only",
+  "id,slug,portion_value,portion_unit,supports_doneness,preorder_only",
   "menu_categories!inner(slug,position)",
   "menu_item_translations(locale,name)",
   "menu_item_ingredients(position,name)",
@@ -57,6 +58,7 @@ export async function loadDatabaseCatalog(): Promise<Catalog | null> {
       const fallback = names.get("en") ?? row.slug;
 
       return {
+        id: row.id,
         slug: row.slug,
         category: row.menu_categories.slug,
         name: { ru: names.get("ru") ?? fallback, uz: names.get("uz") ?? fallback, en: fallback },

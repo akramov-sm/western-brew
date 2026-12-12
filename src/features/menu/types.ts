@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 
 export type MenuItem = {
+  id: string;
   slug: string;
   category: string;
   name: string;

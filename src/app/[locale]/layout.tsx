@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { CartButton } from "@/features/cart/cart-button";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import "../globals.css";
@@ -28,6 +29,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     { href: `/${locale}/about`, label: t.nav.about },
     { href: `/${locale}#reserve`, label: t.nav.reserve },
     { href: `/${locale}/contacts`, label: t.nav.contacts },
+    { href: `/${locale}/cart`, label: t.shop.cart },
+    { href: `/${locale}/account`, label: t.shop.account },
   ];
 
   return (
@@ -39,6 +42,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <Header locale={locale} links={links} labels={t.nav} />
         <main id="content">{children}</main>
         <Footer note={t.footer.note} />
+        <CartButton locale={locale} />
       </body>
     </html>
   );

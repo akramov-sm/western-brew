@@ -27,6 +27,7 @@ function loadFileCatalog(): Catalog {
       used.add(slug);
 
       return {
+        id: slug,
         slug,
         category,
         name: { ru: name, uz: name, en: name },
