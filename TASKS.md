@@ -53,4 +53,6 @@
 - [ ] Кнопка Mini App у бота (после деплоя), уведомления персоналу в Telegram
 
 ## PHASE 8 — QA & Deploy
-- [ ] Playwright, accessibility, безопасность, производительность, Vercel
+- [x] Свежая сборка из GitHub, npm audit, доступность и ширина 375px, robots.txt, sitemap, заголовок frame-ancestors
+- [ ] Публикация на Vercel
+- [ ] Playwright e2e и замер производительности

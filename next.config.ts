@@ -12,6 +12,8 @@ const config: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Встраивать сайт может только Telegram Web (Mini App).
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://web.telegram.org" },
         ],
       },
     ];
