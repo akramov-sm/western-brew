@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { containerClass, Section } from "@/components/ui/section";
 import { DishCard } from "@/features/menu/dish-card";
-import { getCategories, getMenu } from "@/features/menu/menu-source";
+import { getMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -17,7 +16,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
-  const [menu, categories] = await Promise.all([getMenu(locale), getCategories(locale)]);
+  const menu = await getMenu(locale);
   const signature = menu.find((item) => item.isPreOrder);
   const featured = menu.filter((item) => featuredSlugs.includes(item.slug));
 
@@ -73,25 +72,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Section id="menu" tone="cream">
-        <Reveal>
-          <h2 className={heading}>{t.menu.title}</h2>
-          <p className="mt-4 max-w-prose text-muted">{t.menu.lead}</p>
-          <ul className="mt-10 grid gap-x-16 md:grid-cols-2">
-            {categories.map((category) => (
-              <li key={category.slug} className="border-b border-walnut/20">
-                <Link href={`/${locale}/menu#${category.slug}`} className="flex min-h-14 items-baseline justify-between gap-4 py-4 hover:underline">
-                  <span className="text-xl font-bold">{category.name}</span>
-                  <span className="whitespace-nowrap text-sm tabular-nums text-muted">
-                    {menu.filter((item) => item.category === category.slug).length} {t.menu.items}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </Section>
 
       <Section>
