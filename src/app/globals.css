@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #211a16;
+  --color-walnut: #493326;
+  --color-brass: #b18a5a;
+  --color-cream: #e9dfce;
+  --color-ivory: #f7f4ed;
+  --color-muted: #6a5a4e;
+  --color-success: #3f6342;
+  --color-danger: #a23324;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --z-index-header: 40;
+}
+
+:root {
+  --header-height: 4.5rem;
+  --sticky-top: 4rem;
+}
+
+:root[data-header-hidden] {
+  --sticky-top: 0px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+}
+
+section[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+section.menu-group {
+  scroll-margin-top: 8.25rem;
+}
+
+.page-enter {
+  animation: page-enter 250ms ease-out;
+}
+
+/* Не с нуля: контент должен быть виден, даже если кадры не отрисовываются. */
+@keyframes page-enter {
+  from {
+    opacity: 0.4;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

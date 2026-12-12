@@ -1,0 +1,195 @@
+category|no|name|ingredients|size|price_uzs
+breakfast|1|Classic English Breakfast|Яйца, говяжьи сосиски, фасоль, томаты, шампиньоны, тосты||110000
+breakfast|2|Eggs Benedict|Яйца пашот, английский маффин, говяжья ветчина, голландский соус||100000
+breakfast|3|Avocado Toast|Авокадо, тостовый хлеб, яйцо пашот, лимон, микрозелень||80000
+breakfast|4|American Pancakes|Панкейки, сливочное масло, кленовый сироп, ягоды||70000
+breakfast|5|Belgian Waffles|Бельгийские вафли, сливки, ягоды, шоколадный соус||80000
+breakfast|6|Shakshuka|Яйца, томаты, сладкий перец, лук, чеснок, специи||90000
+breakfast|7|Cheese Omelette|Яйца, сыр, сливки, зелень||70000
+breakfast|8|Croissant Breakfast Sandwich|Круассан, яйца, сыр, томаты, салатные листья||95000
+breakfast|9|Granola & Greek Yogurt|Гранола, греческий йогурт, мёд, сезонные ягоды||70000
+breakfast|10|Steak & Eggs|Говяжий стейк, яйца, зелень, сливочное масло||170000
+breakfast|11|Smoked Salmon Toast|Тост, слабосолёный лосось, сливочный сыр, огурец, укроп||130000
+breakfast|12|French Toast|Бриошь, яйцо, молоко, корица, сахарная пудра||80000
+breakfast|13|Breakfast Burrito|Тортилья, яйца, курица, сыр, фасоль, томаты||100000
+breakfast|14|Turkish Breakfast Plate|Сыры, оливки, огурцы, томаты, яйца, мёд, хлеб||150000
+breakfast|15|Scrambled Eggs with Truffle|Яйца, сливочное масло, трюфельное масло, пармезан||120000
+breakfast|16|Classic Oatmeal|Овсяные хлопья, молоко или вода, банан, мёд||55000
+starters|1|Beef Carpaccio|Тонко нарезанная говядина, пармезан, руккола, оливковое масло||155000
+starters|2|Bruschetta with Tomatoes|Багет, томаты, базилик, чеснок, оливковое масло||65000
+starters|3|Garlic Bread|Багет, чеснок, сливочное масло, зелень||35000
+starters|4|Crispy Chicken Tenders|Куриное филе, панировка, специи, соус||85000
+starters|5|Buffalo Wings|Куриные крылья, острый соус, сливочное масло, специи||105000
+starters|6|Mozzarella Sticks|Моцарелла, панировка, томатный соус||75000
+starters|7|Shrimp Tempura|Креветки, темпурная панировка, соус||155000
+starters|8|Loaded Nachos|Кукурузные чипсы, говяжий фарш, сыр, томаты, халапеньо||115000
+starters|9|Cheese Platter|Ассорти сыров, орехи, мёд, виноград, крекеры||205000
+starters|10|Grilled Halloumi|Сыр халуми, оливковое масло, зелень, лимон||105000
+starters|11|Crispy Calamari|Кальмары, панировка, лимон, соус||145000
+starters|12|Stuffed Mushrooms|Шампиньоны, сливочный сыр, чеснок, зелень||85000
+starters|13|Beef Sliders|Мини-булочки, говяжья котлета, сыр, соус||135000
+starters|14|Chicken Quesadilla|Тортилья, курица, сыр, перец, соус||105000
+starters|15|Garlic Butter Shrimp|Креветки, чеснок, сливочное масло, лимон, зелень||165000
+salads|1|Classic Caesar with Chicken|Куриное филе, романо, пармезан, крутоны, соус «Цезарь»||95000
+salads|2|Caesar with Shrimp|Креветки, романо, пармезан, крутоны, соус «Цезарь»||135000
+salads|3|Greek Salad|Томаты, огурцы, сладкий перец, фета, оливки, красный лук||75000
+salads|4|Burrata & Tomato|Буррата, томаты, базилик, оливковое масло||155000
+salads|5|Warm Beef Salad|Говядина, салатные листья, сладкий перец, томаты, заправка||145000
+salads|6|Chicken & Avocado|Курица, авокадо, черри, зелень, цитрусовая заправка||115000
+salads|7|Salmon & Avocado|Лосось, авокадо, огурец, зелень, лимонная заправка||165000
+salads|8|Cobb Salad|Курица, яйцо, авокадо, томаты, сыр, салатные листья||125000
+salads|9|Niçoise Salad|Тунец, яйцо, фасоль, картофель, оливки, томаты||135000
+salads|10|Beetroot & Goat Cheese|Свёкла, козий сыр, грецкий орех, руккола||105000
+salads|11|Crispy Eggplant Salad|Баклажаны, томаты, зелень, чеснок, фирменный соус||85000
+salads|12|Avocado & Mango Salad|Авокадо, манго, салатные листья, черри, цитрусовая заправка||115000
+salads|13|Waldorf Salad|Яблоко, сельдерей, грецкий орех, виноград, йогуртовая заправка||105000
+salads|14|Grilled Halloumi Salad|Халуми, руккола, томаты, огурцы, оливковое масло||125000
+salads|15|Quinoa & Mediterranean Vegetables|Киноа, огурцы, томаты, перец, зелень, лимонная заправка||115000
+salads|16|Vegetable Assortment|Свежие помидоры, огурцы, сладкий перец, зелень||35000
+steaks-grill|1|Ribeye Steak|Говяжий рибай, соль, чёрный перец, сливочное масло, розмарин|250 g|295000
+steaks-grill|2|New York Striploin|Говяжий стриплойн, соль, перец, чеснок, тимьян|250 g|275000
+steaks-grill|3|Filet Mignon|Говяжья вырезка, сливочное масло, тимьян, перец|220 g|285000
+steaks-grill|4|T-Bone Steak|Говядина на Т-образной кости, соль, перец, розмарин|350 g|335000
+steaks-grill|5|Tomahawk Steak|Большой говяжий стейк на кости, специи, чесночное масло|800 g|760000
+steaks-grill|6|Grilled Lamb Chops|Бараньи рёбра, чеснок, розмарин, оливковое масло|300 g|240000
+steaks-grill|7|Grilled Lamb Neck with Whole Roasted Potatoes|Цельная баранья шея, цельный картофель, чеснок, специи, мясной сок, фирменная подливка||500000
+steaks-grill|8|Grilled Chicken|Куриное филе, специи, чеснок, оливковое масло|300 g|150000
+steaks-grill|9|Beef Tenderloin Steak|Говяжья вырезка, перец, сливочное масло, тимьян|220 g|295000
+steaks-grill|10|BBQ Beef Ribs|Говяжьи рёбра, BBQ-соус, специи|400 g|275000
+steaks-grill|11|Porterhouse Steak|Говяжий отруб Porterhouse, соль, перец, розмарин|500 g|505000
+steaks-grill|12|Picanha Steak|Говяжья пиканья, морская соль, перец, чеснок|250 g|270000
+steaks-grill|13|Flat Iron Steak|Говяжий отруб Flat Iron, специи, сливочное масло|250 g|240000
+steaks-grill|14|Grilled Beef Skewers|Говядина, сладкий перец, красный лук, специи|250 g|165000
+steaks-grill|15|Grilled Salmon Steak|Стейк из лосося, лимон, чеснок, оливковое масло|220 g|225000
+steaks-grill|16|Grilled Vegetable Plate|Кабачок, баклажан, сладкий перец, шампиньоны, оливковое масло||95000
+burgers|1|Classic Beef Burger|Говяжья котлета, булочка, салат, томат, огурец, соус||95000
+burgers|2|Double Cheeseburger|Две говяжьи котлеты, сыр чеддер, булочка, фирменный соус||115000
+burgers|3|BBQ Bacon Burger|Говяжья котлета, говяжий бекон, чеддер, BBQ-соус||125000
+burgers|4|Mushroom Swiss Burger|Говядина, шампиньоны, швейцарский сыр, булочка||115000
+burgers|5|Truffle Burger|Говядина, трюфельный соус, сыр, руккола||140000
+burgers|6|Crispy Chicken Burger|Хрустящая курица, булочка, салат, соус||85000
+burgers|7|Spicy Chicken Burger|Курица, острый соус, халапеньо, салат||95000
+burgers|8|Western Signature Burger|Говядина, чеддер, карамелизированный лук, фирменный соус||145000
+burgers|9|Blue Cheese Burger|Говядина, сыр с голубой плесенью, руккола, соус||125000
+burgers|10|Smoky BBQ Burger|Говядина, копчёный BBQ-соус, сыр, лук||115000
+burgers|11|Jalapeño Cheeseburger|Говядина, чеддер, халапеньо, соус||110000
+burgers|12|Black Angus Burger|Котлета Black Angus, сыр, салат, фирменный соус||145000
+burgers|13|Caramelized Onion Burger|Говядина, карамелизированный лук, сыр, соус||115000
+burgers|14|Southern Fried Chicken Burger|Панированная курица, булочка, салат, соус||100000
+burgers|15|Pulled Beef Burger|Томлёная говядина, булочка, BBQ-соус, салат||130000
+burgers|16|Classic Veggie Burger|Овощная котлета, булочка, томат, огурец, салат, соус||75000
+main-courses|1|Beef Stroganoff|Говядина, шампиньоны, сливочный соус, картофельное пюре||110000
+main-courses|2|Chicken Parmigiana|Куриное филе, томатный соус, моцарелла, пармезан||105000
+main-courses|3|Grilled Salmon with Vegetables|Лосось, кабачок, брокколи, морковь, лимонный соус||160000
+main-courses|4|Beef Tenderloin with Mushroom Sauce|Говяжья вырезка, грибной сливочный соус, картофель||175000
+main-courses|5|Chicken Alfredo|Курица, паста, сливки, пармезан, чеснок||95000
+main-courses|6|Lamb Shank with Mashed Potatoes|Баранья голяшка, картофельное пюре, мясной соус||170000
+main-courses|7|Beef Meatballs with Creamy Sauce|Говяжьи фрикадельки, сливочный соус, зелень||100000
+main-courses|8|Grilled Chicken with Rice|Куриное филе, рис, овощи, специи||95000
+main-courses|9|Slow Cooked Beef Brisket|Томлёная говяжья грудинка, картофель, BBQ-соус||145000
+main-courses|10|Creamy Mushroom Chicken|Курица, шампиньоны, сливки, зелень||100000
+main-courses|11|BBQ Beef Ribs|Говяжьи рёбра, BBQ-соус, картофельный гарнир||170000
+main-courses|12|Seafood Linguine|Лингвини, креветки, кальмары, сливочно-чесночный соус||135000
+main-courses|13|Chicken Schnitzel|Куриное филе, панировка, лимон, картофель||100000
+main-courses|14|Beef Lasagna|Говяжий фарш, паста, томатный соус, сыр||105000
+main-courses|15|Lamb Tagliatelle|Баранина, паста, томатный соус, пармезан||115000
+main-courses|16|Tomato Basil Pasta|Паста, томаты, базилик, чеснок, оливковое масло||85000
+desserts|1|Classic New York Cheesecake|Сливочный сыр, сливки, яйца, сахар, песочная основа||70000
+desserts|2|Chocolate Fondant|Тёмный шоколад, сливочное масло, яйца, мука||85000
+desserts|3|Tiramisu|Маскарпоне, савоярди, кофе, какао||80000
+desserts|4|Crème Brûlée|Сливки, желтки, ваниль, карамелизированный сахар||70000
+desserts|5|Brownie with Ice Cream|Шоколадный брауни, ванильное мороженое||70000
+desserts|6|Apple Pie|Яблоки, тесто, корица, сливочное масло||65000
+desserts|7|Panna Cotta|Сливки, ваниль, ягодный соус||65000
+desserts|8|Honey Cake|Мёд, сливочный крем, тонкие коржи||65000
+desserts|9|Belgian Chocolate Waffles|Вафли, шоколад, сливки, ягоды||80000
+desserts|10|Vanilla Ice Cream with Caramel|Ванильное мороженое, карамельный соус||55000
+desserts|11|Basque Burnt Cheesecake|Сливочный сыр, сливки, яйца, сахар||85000
+desserts|12|Chocolate Mousse|Тёмный шоколад, сливки, какао||70000
+desserts|13|Lemon Tart|Лимонный крем, песочная основа, меренга||70000
+desserts|14|Strawberry Pavlova|Меренга, сливки, свежая клубника||85000
+desserts|15|Carrot Cake|Морковь, орехи, корица, сливочный крем||65000
+desserts|16|Strawberry Cheesecake|Сливочный сыр, клубничное пюре, сливки, песочная основа||70000
+desserts|17|Pistachio Cheesecake|Сливочный сыр, фисташковая паста, сливки, песочная основа||70000
+desserts|18|Chocolate Cheesecake|Сливочный сыр, тёмный шоколад, какао, песочная основа||70000
+desserts|19|Seasonal Fruit Sorbet|Сезонные фрукты, фруктовое пюре, сахар||45000
+coffee|1|Espresso|Кофейные зёрна, вода|30 ml|30000
+coffee|2|Double Espresso|Двойная порция эспрессо|60 ml|40000
+coffee|3|Americano|Эспрессо, горячая вода|200 ml|35000
+coffee|4|Cappuccino|Эспрессо, молоко, молочная пена|200 ml|45000
+coffee|5|Latte|Эспрессо, молоко, молочная пена|250 ml|45000
+coffee|6|Flat White|Двойной эспрессо, молоко|200 ml|45000
+coffee|7|Cortado|Эспрессо, небольшое количество молока|120 ml|40000
+coffee|8|Mocha|Эспрессо, молоко, шоколад|250 ml|55000
+coffee|9|Caramel Latte|Эспрессо, молоко, карамельный сироп|250 ml|55000
+coffee|10|Vanilla Latte|Эспрессо, молоко, ванильный сироп|250 ml|55000
+coffee|11|Ristretto|Кофейные зёрна, вода|20 ml|30000
+coffee|12|Macchiato|Эспрессо, молочная пена|60 ml|35000
+coffee|13|Spanish Latte|Эспрессо, молоко, сгущённое молоко|250 ml|55000
+coffee|14|Raf Coffee|Эспрессо, сливки, ванильный сахар|250 ml|60000
+coffee|15|Coconut Latte|Эспрессо, кокосовое молоко|250 ml|60000
+tea|1|English Breakfast Tea|Чёрный чай|400 ml|45000
+tea|2|Earl Grey|Чёрный чай, бергамот|400 ml|45000
+tea|3|Jasmine Green Tea|Зелёный чай, жасмин|400 ml|45000
+tea|4|Sencha Green Tea|Японский зелёный чай|400 ml|50000
+tea|5|Moroccan Mint Tea|Зелёный чай, свежая мята|400 ml|55000
+tea|6|Chamomile Tea|Ромашка|400 ml|45000
+tea|7|Ginger & Lemon Tea|Имбирь, лимон, мёд|400 ml|55000
+tea|8|Berry Tea|Ягодная смесь, фруктовая основа|400 ml|60000
+tea|9|Masala Chai|Чёрный чай, молоко, кардамон, корица, имбирь|250 ml|55000
+tea|10|Thyme Herbal Tea|Чабрец, травяная смесь|400 ml|50000
+tea|11|Darjeeling Tea|Индийский чёрный чай|400 ml|60000
+tea|12|Oolong Tea|Улун|400 ml|60000
+tea|13|Hibiscus Tea|Каркаде|400 ml|50000
+tea|14|Rosehip Tea|Шиповник|400 ml|50000
+tea|15|Forest Berry Tea|Лесные ягоды, фруктовая смесь|400 ml|60000
+tea|16|Classic Black Tea|Чёрный чай, горячая вода|250 ml|35000
+cold-drinks|1|Fresh Orange Juice|Свежие апельсины|250 ml|65000
+cold-drinks|2|Fresh Apple Juice|Свежие яблоки|250 ml|55000
+cold-drinks|3|Classic Lemonade|Лимон, вода, сахар, лёд|300 ml|55000
+cold-drinks|4|Strawberry Lemonade|Клубника, лимон, вода, лёд|300 ml|65000
+cold-drinks|5|Mango Juice|Манго, вода или фруктовая основа|250 ml|65000
+cold-drinks|6|Iced Americano|Эспрессо, холодная вода, лёд|300 ml|45000
+cold-drinks|7|Iced Latte|Эспрессо, молоко, лёд|300 ml|60000
+cold-drinks|8|Iced Matcha|Матча, молоко, лёд|300 ml|75000
+cold-drinks|9|Classic Milkshake|Молоко, ванильное мороженое|300 ml|65000
+cold-drinks|10|Strawberry Milkshake|Молоко, клубника, мороженое|300 ml|70000
+cold-drinks|11|Fresh Watermelon Juice|Свежий арбуз|250 ml|55000
+cold-drinks|12|Pineapple Juice|Ананас|250 ml|65000
+cold-drinks|13|Peach Iced Tea|Чай, персик, лимон, лёд|300 ml|50000
+cold-drinks|14|Cucumber Mint Lemonade|Огурец, мята, лимон, вода|300 ml|65000
+cold-drinks|15|Blueberry Smoothie|Черника, йогурт, молоко|300 ml|75000
+cold-drinks|16|Still Water 0.5 L|Питьевая негазированная вода|500 ml|10000
+cold-drinks|17|Still Water 1.0 L|Питьевая негазированная вода|1000 ml|15000
+cold-drinks|18|Still Water 1.5 L|Питьевая негазированная вода|1500 ml|20000
+signature-drinks|1|Western Sunset|Апельсиновый сок, манго, гренадин, лёд|300 ml|75000
+signature-drinks|2|Golden Hour|Персик, цитрус, мёд, содовая|300 ml|75000
+signature-drinks|3|Smoky Apple|Яблочный сок, корица, лимон, карамельный сироп|300 ml|70000
+signature-drinks|4|Velvet Berry|Ягодное пюре, лимон, ваниль, лёд|300 ml|75000
+signature-drinks|5|Desert Bloom|Манго, маракуйя, цитрус, мята|300 ml|80000
+signature-drinks|6|Wild Citrus|Апельсин, грейпфрут, лимон, розмарин|300 ml|70000
+signature-drinks|7|Caramel Cloud|Молоко, карамель, ваниль, сливочная пена|300 ml|75000
+signature-drinks|8|Midnight Vanilla|Ваниль, черника, лимон, лёд|300 ml|75000
+signature-drinks|9|Ruby Passion|Маракуйя, клубника, лимон, лёд|300 ml|80000
+signature-drinks|10|Forest Breeze|Ягодное пюре, мята, лимон, содовая|300 ml|70000
+signature-drinks|11|Amber Peach|Персик, апельсин, мёд, лёд|300 ml|75000
+signature-drinks|12|Crimson Orchard|Яблоко, клюква, гранат, лимон|300 ml|80000
+signature-drinks|13|Golden Mango|Манго, ананас, лайм|300 ml|75000
+signature-drinks|14|Cinnamon Ember|Яблоко, корица, ваниль, лимон|300 ml|75000
+signature-drinks|15|Blueberry Velvet|Черника, сливки, ваниль, лёд|300 ml|80000
+soups|1|Classic French Onion Soup|Лук, говяжий бульон, багет, сыр||75000
+soups|2|Cream of Mushroom Soup|Шампиньоны, сливки, лук, бульон||65000
+soups|3|Tomato Basil Soup|Томаты, базилик, чеснок, овощной бульон||60000
+soups|4|Chicken Noodle Soup|Курица, лапша, морковь, зелень, бульон||55000
+soups|5|Beef Goulash Soup|Говядина, картофель, томаты, перец, специи||95000
+soups|6|Pumpkin Cream Soup|Тыква, сливки, лук, специи||65000
+soups|7|Broccoli Cheddar Soup|Брокколи, сыр чеддер, сливки||75000
+soups|8|Seafood Chowder|Креветки, кальмары, рыба, сливки, овощи||135000
+soups|9|Minestrone|Томаты, фасоль, морковь, сельдерей, паста||65000
+soups|10|Lentil Soup|Чечевица, морковь, лук, специи||50000
+soups|11|Beef Consommé|Прозрачный говяжий бульон, говядина, зелень||75000
+soups|12|Chicken Cream Soup|Курица, сливки, морковь, лук||65000
+soups|13|Turkish Red Lentil Soup|Красная чечевица, морковь, лук, специи||55000
+soups|14|Creamy Spinach Soup|Шпинат, сливки, лук, чеснок||65000
+soups|15|Beef Vegetable Soup|Говядина, картофель, морковь, сезонные овощи||85000
+soups|16|Clear Vegetable Soup|Морковь, картофель, лук, зелень, овощной бульон||45000

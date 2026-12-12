@@ -1,0 +1,56 @@
+# Отчёт по Skills (2026-12-12)
+
+## Созданы самостоятельно и установлены
+Путь: `.claude/skills/<название>/SKILL.md`.
+
+| Skill | Назначение |
+|---|---|
+| `restaurant-booking` | бронирование и карта зала |
+| `restaurant-menu` | меню и админка меню |
+| `restaurant-operations` | заказы, KDS, лояльность, аналитика |
+| `telegram-mini-app` | Telegram Mini Apps (замена стороннему) |
+
+## Сторонние: установлены (22)
+Путь: `.claude/skills/<название>/`.
+
+| Skill | Источник (репозиторий @ коммит) | Лицензия | Назначение |
+|---|---|---|---|
+| frontend-design | anthropics/skills @ c82f95b | Apache-2.0 | Frontend Design |
+| ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill @ 24355cf | MIT | UI/UX |
+| tailwind-design-system | wshobson/agents @ 5f9deaa | MIT | Design Systems |
+| typescript-advanced-types | wshobson/agents @ 5f9deaa | MIT | TypeScript |
+| better-typography | jakubkrehel/skills @ db4bc36 | MIT | Typography |
+| vercel-react-best-practices | vercel-labs/agent-skills @ 18e8440 | MIT | React, Next.js |
+| vercel-react-view-transitions | vercel-labs/agent-skills @ 18e8440 | MIT | Page Transitions |
+| next-performance | vercel/next.js @ 2b11162 | MIT | Next.js, производительность |
+| next-bundle-optimizer | vercel/next.js @ 2b11162 | MIT | размер бандла |
+| gsap-core, -timeline, -scrolltrigger, -react, -plugins, -performance | greensock/gsap-skills @ aed9cfd | MIT | GSAP, ScrollTrigger |
+| lenis | darkroomengineering/lenis @ 5d74a65 | MIT | Lenis |
+| supabase | supabase/agent-skills @ c9be0e9 | MIT | Supabase |
+| supabase-postgres-best-practices | supabase/agent-skills @ c9be0e9 | MIT | PostgreSQL |
+| playwright-cli | microsoft/playwright-cli @ 9d4d8e9 | Apache-2.0 | Playwright |
+| accessibility | addyosmani/web-quality-skills @ afa8da9 | MIT | Accessibility |
+| core-web-vitals | addyosmani/web-quality-skills @ afa8da9 | MIT | Web Performance |
+| parallax-image | lscottart/animation-library @ 7e50d12 | MIT | Parallax |
+
+### Результат проверки
+- Символических ссылок, скрытых Unicode-символов, шаблонов вида `curl | sh` и `rm -rf` не найдено.
+- Скрипты есть только в `ui-ux-pro-max` (Python, стандартная библиотека; сетевых вызовов в рабочих скриптах не найдено). Папка тестов из папки удалена. Из них запускался только поиск `search.py`: отработал.
+- Из `playwright-cli` убрано `allowed-tools`, из `parallax-image` — `model` и `effort`; в `parallax-image` добавлено `name`.
+- `playwright-cli` требует Node.js и сам пакет; `supabase` может предлагать отправить отзыв в GitHub (только с разрешения).
+- Проверка выборочная (поиск по шаблонам и чтение описаний), это не полный аудит каждого файла.
+
+## Не выбраны
+| Что | Причина |
+|---|---|
+| ultra-frontend-skill | дублирует frontend-design, GSAP и UI/UX; тянет Framer Motion и Three.js |
+| остальные 11 из animation-library | декоративные эффекты, пока не нужны |
+| rithprohos/telegram-mini-app-skills | не найден файл лицензии |
+| sickn33 telegram-mini-app | уклон в TON и криптоплатежи |
+| ssheleg/telegram-dev | репозиторий не клонируется |
+| vercel-labs/next-skills | переехал в vercel/next.js |
+| webapp-testing | дублирует playwright-cli |
+| web-design-guidelines, composition-patterns, web-quality performance | пересекаются с выбранными |
+
+## Состояние после PHASE 1
+Node.js 24.24.0 установлен в `~/.local`. `npm run check` (меню, lint, typecheck, build) проходит. GitHub CLI не установлен. SQL-схема не выполнялась.

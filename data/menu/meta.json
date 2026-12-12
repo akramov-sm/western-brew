@@ -1,0 +1,76 @@
+{
+  "categories": {
+    "breakfast": {
+      "ru": "Завтраки",
+      "uz": "Nonushta",
+      "en": "Breakfast"
+    },
+    "starters": {
+      "ru": "Закуски",
+      "uz": "Gazaklar",
+      "en": "Starters"
+    },
+    "salads": {
+      "ru": "Салаты",
+      "uz": "Salatlar",
+      "en": "Salads"
+    },
+    "steaks-grill": {
+      "ru": "Стейки и гриль",
+      "uz": "Steyk va gril",
+      "en": "Steaks & Grill"
+    },
+    "burgers": {
+      "ru": "Бургеры",
+      "uz": "Burgerlar",
+      "en": "Burgers"
+    },
+    "main-courses": {
+      "ru": "Горячие блюда",
+      "uz": "Asosiy taomlar",
+      "en": "Main Courses"
+    },
+    "soups": {
+      "ru": "Супы",
+      "uz": "Shoʻrvalar",
+      "en": "Soups"
+    },
+    "desserts": {
+      "ru": "Десерты",
+      "uz": "Shirinliklar",
+      "en": "Desserts"
+    },
+    "coffee": {
+      "ru": "Кофе",
+      "uz": "Qahva",
+      "en": "Coffee"
+    },
+    "tea": {
+      "ru": "Чай",
+      "uz": "Choy",
+      "en": "Tea"
+    },
+    "cold-drinks": {
+      "ru": "Холодные напитки",
+      "uz": "Sovuq ichimliklar",
+      "en": "Cold Drinks"
+    },
+    "signature-drinks": {
+      "ru": "Фирменные напитки",
+      "uz": "Firmaviy ichimliklar",
+      "en": "Signature Drinks"
+    }
+  },
+  "donenessItems": [
+    "Ribeye Steak",
+    "New York Striploin",
+    "Filet Mignon",
+    "T-Bone Steak",
+    "Tomahawk Steak",
+    "Beef Tenderloin Steak",
+    "Porterhouse Steak",
+    "Picanha Steak",
+    "Flat Iron Steak"
+  ],
+  "preOrderItem": "Grilled Lamb Neck with Whole Roasted Potatoes"
+}
