@@ -30,7 +30,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <p className="max-w-md text-lg text-cream/85">{t.hero.lead}</p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={`/${locale}/menu`}>{t.hero.viewMenu}</ButtonLink>
-              <ButtonLink href="#reserve" variant="outline">
+              <ButtonLink href={`/${locale}/booking`} variant="outline">
                 {t.hero.reserve}
               </ButtonLink>
             </div>
@@ -52,7 +52,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <h2 className={`${heading} mt-3`}>{t.signature.title}</h2>
             <p className="mt-5 text-lg text-cream/85">{t.signature.text}</p>
             <p className="mt-6 text-2xl font-extrabold tabular-nums">{formatPrice(signature.priceUzs, locale)}</p>
-            <p className="mt-2 text-sm text-cream/75">{t.signature.soon}</p>
+            <ButtonLink href={`/${locale}/pre-order`} className="mr-3 mt-6">
+              {t.booking.preOrderButton}
+            </ButtonLink>
             <ButtonLink href={`/${locale}/menu/${signature.slug}`} variant="outline" className="mt-6">
               {t.signature.more}
             </ButtonLink>
@@ -90,6 +92,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Section id="reserve">
         <h2 className={heading}>{t.reserve.title}</h2>
         <p className="mt-4 max-w-prose text-lg text-muted">{t.reserve.text}</p>
+        <ButtonLink href={`/${locale}/booking`} className="mt-6">
+          {t.hero.reserve}
+        </ButtonLink>
       </Section>
 
       <Section id="contacts" tone="cream">

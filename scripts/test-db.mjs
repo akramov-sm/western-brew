@@ -166,5 +166,12 @@ await check("клиент отменяет свой новый заказ, са�
   assert.equal(await one("select status from public.orders where id = $1", [id]), "cancelled");
 });
 
+await check("демо-схема зала применяется повторно без дублей", async () => {
+  await admin();
+  await db.exec(read("demo/floor-plan.sql"));
+  await db.exec(read("demo/floor-plan.sql"));
+  assert.equal(await one("select count(*)::int from public.restaurant_tables"), 14);
+});
+
 console.log(`пройдено проверок: ${passed}`);
 await db.close();

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ButtonLink } from "@/components/ui/button-link";
 import { containerClass, Section } from "@/components/ui/section";
 import { AddToCart } from "@/features/cart/add-to-cart";
 import { DishCard } from "@/features/menu/dish-card";
@@ -69,7 +70,9 @@ export default async function DishPage({ params }: Props) {
                 <div className="mt-8 border-l border-brass pl-5">
                   <p className="font-bold">{t.signature.badge}</p>
                   <p className="mt-2 text-cream/85">{t.signature.text}</p>
-                  <p className="mt-2 text-sm text-cream/70">{t.signature.soon}</p>
+                  <ButtonLink href={`/${locale}/pre-order`} className="mt-4">
+                    {t.booking.preOrderButton}
+                  </ButtonLink>
                 </div>
               )}
             </div>

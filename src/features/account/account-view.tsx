@@ -7,6 +7,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { getSupabase, isShopEnabled } from "@/lib/supabase";
 import { AuthForm } from "./auth-form";
 import { buttonClass } from "./fields";
+import { MyBookings } from "./my-bookings";
 import { useSession } from "./use-session";
 
 type Order = {
@@ -100,6 +101,7 @@ export function AccountView({ locale }: { locale: Locale }) {
         <button type="button" onClick={() => getSupabase().auth.signOut()} className={buttonClass}>{t.signOut}</button>
       </div>
       <Orders key={session.user.id} locale={locale} userId={session.user.id} />
+      <MyBookings key={`b-${session.user.id}`} locale={locale} userId={session.user.id} />
     </div>
   );
 }

@@ -27,7 +27,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const links = [
     { href: `/${locale}/menu`, label: t.nav.menu },
     { href: `/${locale}/about`, label: t.nav.about },
-    { href: `/${locale}#reserve`, label: t.nav.reserve },
+    { href: `/${locale}/booking`, label: t.nav.reserve },
     { href: `/${locale}/contacts`, label: t.nav.contacts },
     { href: `/${locale}/cart`, label: t.shop.cart },
     { href: `/${locale}/account`, label: t.shop.account },
