@@ -1,7 +1,8 @@
 # WESTERN BREW
 
 Ресторан: бронирование, меню, заказы и доставка, админка, Telegram Mini App.
-Перед работой прочитай: `PROJECT_SPEC.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `DESIGN_SYSTEM.md`, `TASKS.md`.
+Перед работой прочитай: `PROJECT_SPEC.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `DESIGN_SYSTEM.md`, `TASKS.md`, `SIGNATURE_PRE_ORDER.md`, `AI_ASSISTANT.md`.
+Меню и цены: `data/menu/menu-source.psv` (цены без решения владельца не менять).
 
 ## Стек
 Next.js 16 (App Router), React 19, TypeScript `~6.0` (не 7: линтер не поддерживает), Tailwind CSS 4, GSAP 3, Supabase/PostgreSQL, Telegram Mini Apps, Recharts 3, Vercel, Playwright. Node.js 24 LTS.
@@ -9,7 +10,7 @@ Next.js 16 (App Router), React 19, TypeScript `~6.0` (не 7: линтер не 
 ## Дизайн
 - Шрифт только Manrope на всех страницах (`next/font`, подмножества `latin`, `latin-ext`, `cyrillic`).
 - Цвета, отступы, радиусы, размеры — только из токенов `DESIGN_SYSTEM.md`.
-- Стиль: Premium Western + Modern SaaS. Ясная визуальная иерархия, mobile-first.
+- Стиль: Premium Western, Modern Steakhouse, editorial, без ковбойских клише. Ясная визуальная иерархия, mobile-first.
 - Компоненты переиспользуются; перед созданием нового проверь существующие.
 - Этот файл и `DESIGN_SYSTEM.md` важнее советов сторонних Skills (выбор шрифтов, палитр, стилей).
 
@@ -26,6 +27,9 @@ Next.js 16 (App Router), React 19, TypeScript `~6.0` (не 7: линтер не 
 - Ничего не перекрывать, включая safe area Telegram.
 
 ## Качество
+- Не имитировать backend через localStorage и клиентские заглушки.
+- AI не выдумывает блюда, цены, наличие; записи подтверждает пользователь.
+- Следующая PHASE из `TASKS.md` — только после подтверждения владельца.
 - Никаких фиктивных кнопок и статичных данных вместо бизнес-логики.
 - Не дублировать компоненты и логику.
 - Все формы валидируются на клиенте и сервере, имеют состояния загрузки, ошибки и успеха.

@@ -1,218 +1,89 @@
-# Схема БД (проект, ещё не выполнялась на сервере)
+# Схема БД (проект; на сервере не выполнялась)
 
-Перед миграцией проверить по Skill `supabase-postgres-best-practices`. Деньги — `bigint` в сумах, время — `timestamptz`. Переводы — `jsonb` вида `{"ru":"…","uz":"…","en":"…"}`.
+Миграции пишутся в PHASE 3 по Skill `supabase-postgres-best-practices`. Деньги — `bigint` (сумы), время — `timestamptz`.
 
-## Ядро
-```sql
-create extension if not exists btree_gist;
-
-create type staff_role as enum ('admin','manager','kitchen','courier');
-create type reservation_status as enum ('pending','confirmed','seated','completed','cancelled','no_show');
-create type order_type as enum ('delivery','pickup','dine_in');
-create type order_status as enum ('new','accepted','preparing','ready','delivering','completed','cancelled');
-
-create table staff (
-  user_id uuid primary key references auth.users on delete cascade,
-  role staff_role not null
-);
-
-create table customers (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid unique references auth.users on delete set null,
-  telegram_id bigint unique,
-  name text not null,
-  phone text,
-  created_at timestamptz not null default now()
-);
-
-create table tables (
-  id uuid primary key default gen_random_uuid(),
-  label text not null unique,
-  zone text not null check (zone in ('main_hall','bar','vip','terrace')),
-  is_window boolean not null default false,
-  min_guests int not null default 1 check (min_guests > 0),
-  capacity int not null check (capacity >= min_guests),
-  priority int not null default 0,
-  map_x numeric not null,
-  map_y numeric not null,
-  is_active boolean not null default true
-);
-
-create table reservations (
-  id uuid primary key default gen_random_uuid(),
-  code text not null unique,
-  customer_id uuid not null references customers,
-  table_id uuid not null references tables,
-  guests int not null check (guests > 0),
-  starts_at timestamptz not null,
-  ends_at timestamptz not null check (ends_at > starts_at),
-  status reservation_status not null default 'confirmed',
-  idempotency_key uuid not null unique,
-  created_at timestamptz not null default now(),
-  exclude using gist (
-    table_id with =,
-    tstzrange(starts_at, ends_at) with &&
-  ) where (status in ('pending','confirmed','seated'))
-);
-create index on reservations (customer_id);
-create index on reservations (starts_at);
-```
+## Пользователи
+| Таблица | Основные поля |
+|---|---|
+| `users` | `auth.users` Supabase, своей копии нет |
+| `profiles` | `user_id` PK→auth.users, `name`, `phone`, `telegram_id` unique, `locale`, `notify_prefs` jsonb |
+| `roles` | `user_id` FK, `role` enum(`customer`,`staff`,`admin`), PK(user_id, role) |
+| `favorites` | PK(`user_id`, `menu_item_id`) |
 
 ## Меню
+| Таблица | Основные поля |
+|---|---|
+| `menu_categories` | `id`, `slug` unique, `name` jsonb, `position`, `is_visible` |
+| `menu_items` | `id`, `category_id` FK, `slug` unique, `position`, `portion_value`, `portion_unit`(`g`,`ml`), `is_available`, `labels` text[], `supports_doneness`, `preorder_only`, `prep_minutes`, `archived_at` |
+| `menu_item_translations` | PK(`item_id`,`locale`), `name`, `description` |
+| `menu_item_ingredients` | `item_id`, `position`, `name` jsonb |
+| `menu_item_images` | `item_id`, `path`, `alt` jsonb, `is_primary`, `position` |
+| `menu_item_prices` | `item_id`, `price_uzs`, `status`(`preliminary`,`approved`), `valid_from`; действует последняя |
+| `menu_item_nutrition` | `item_id` PK, `kcal`, `protein_g`, `fat_g`, `carbs_g`, `is_verified` |
+| `menu_item_modifiers` | `item_id`, `group_code`, `name` jsonb, `price_delta_uzs`, `is_default`, `min_select`, `max_select`, `is_available` |
+| `allergens`, `menu_item_allergens` | справочник и связь |
+
+Позиции с заказами не удаляются, а архивируются (`on delete restrict`).
+
+## Заказы и доставка
+| Таблица | Основные поля |
+|---|---|
+| `delivery_slots` | `starts_at`, `ends_at`, `capacity`, `booked` (0..capacity), `is_active` |
+| `orders` | `code`, `user_id`, `type`(`delivery`,`pickup`), `status`(`new`,`preparing`,`ready`,`delivered`,`cancelled`), `slot_id`, `address`, `contact_name`, `contact_phone`, `comment`, `promotion_id`, `subtotal_uzs`, `delivery_uzs`, `discount_uzs`, `total_uzs`, `idempotency_key` unique |
+| `order_items` | `order_id`, `menu_item_id`, `name_snapshot`, `unit_price_uzs`, `qty`>0, `modifiers` jsonb, `doneness`, `note` |
+| `order_status_history` | `order_id`, `status`, `changed_by`, `changed_at` |
+
+## Предзаказы
 ```sql
-create table categories (
-  id uuid primary key default gen_random_uuid(),
-  slug text not null unique,
-  name jsonb not null,
-  position int not null default 0,
-  is_visible boolean not null default true
-);
+create type pre_order_status as enum
+  ('pending_confirmation','confirmed','in_preparation','ready','served','cancelled');
 
-create table dishes (
-  id uuid primary key default gen_random_uuid(),
-  category_id uuid not null references categories,
-  name jsonb not null,
-  description jsonb not null default '{}',
-  ingredients jsonb not null default '{}',
-  image_path text,
-  price_uzs bigint not null check (price_uzs >= 0),
-  portion_value int check (portion_value > 0),
-  portion_unit text check (portion_unit in ('g','ml')),
-  kcal int check (kcal >= 0),
-  protein_g numeric(6,1) check (protein_g >= 0),
-  fat_g numeric(6,1) check (fat_g >= 0),
-  carbs_g numeric(6,1) check (carbs_g >= 0),
-  tags text[] not null default '{}',
-  is_available boolean not null default true,
-  archived_at timestamptz
-);
-create index on dishes (category_id);
-
-create table allergens (code text primary key, name jsonb not null);
-create table dish_allergens (
-  dish_id uuid references dishes on delete cascade,
-  allergen_code text references allergens,
-  primary key (dish_id, allergen_code)
-);
-```
-
-## Заказы, скидки, отзывы
-```sql
-create table order_slots (
-  id uuid primary key default gen_random_uuid(),
-  type order_type not null,
-  starts_at timestamptz not null,
-  capacity int not null check (capacity >= 0),
-  booked int not null default 0 check (booked between 0 and capacity),
-  unique (type, starts_at)
-);
-
-create table delivery_zones (
-  id uuid primary key default gen_random_uuid(),
-  name jsonb not null,
-  fee_uzs bigint not null check (fee_uzs >= 0),
-  min_total_uzs bigint not null default 0,
-  is_active boolean not null default true
-);
-
-create table promo_codes (
-  code text primary key,
-  percent int check (percent between 1 and 100),
-  amount_uzs bigint check (amount_uzs > 0),
-  min_total_uzs bigint not null default 0,
-  starts_at timestamptz not null,
-  ends_at timestamptz not null,
-  max_uses int,
-  used int not null default 0,
-  per_customer int not null default 1,
-  check ((percent is null) <> (amount_uzs is null)),
-  check (max_uses is null or used <= max_uses)
-);
-
-create table orders (
+create table pre_orders (
   id uuid primary key default gen_random_uuid(),
   code text not null unique,
-  customer_id uuid not null references customers,
-  type order_type not null,
-  status order_status not null default 'new',
-  slot_id uuid references order_slots,
-  zone_id uuid references delivery_zones,
-  courier_id uuid references staff,
-  address text,
-  promo_code text references promo_codes,
-  subtotal_uzs bigint not null,
-  delivery_uzs bigint not null default 0,
-  discount_uzs bigint not null default 0,
-  total_uzs bigint not null check (total_uzs >= 0),
+  user_id uuid references auth.users,
+  menu_item_id uuid not null,  -- FK на menu_items
+  portions int not null check (portions > 0),
+  unit_price_uzs bigint not null check (unit_price_uzs >= 0),
+  requested_serving_at timestamptz not null,
+  minimum_preparation_hours int not null default 6 check (minimum_preparation_hours > 0),
+  status pre_order_status not null default 'pending_confirmation',
+  contact_name text not null,
+  contact_phone text not null,
+  comment text,
   idempotency_key uuid not null unique,
-  accepted_at timestamptz,
-  created_at timestamptz not null default now()
-);
-create index on orders (customer_id);
-create index on orders (status, created_at);
-
-create table order_items (
-  id uuid primary key default gen_random_uuid(),
-  order_id uuid not null references orders on delete cascade,
-  dish_id uuid not null references dishes,
-  qty int not null check (qty > 0),
-  unit_price_uzs bigint not null,
-  note text
-);
-create index on order_items (order_id);
-
-create table order_status_history (
-  id bigint generated always as identity primary key,
-  order_id uuid not null references orders on delete cascade,
-  status order_status not null,
-  changed_by uuid,
-  changed_at timestamptz not null default now()
-);
-
-create table loyalty_ledger (
-  id bigint generated always as identity primary key,
-  customer_id uuid not null references customers,
-  order_id uuid references orders,
-  points int not null,
-  reason text not null check (reason in ('earn','spend','reversal','adjust')),
   created_at timestamptz not null default now(),
-  unique (order_id, reason)
-);
-
-create table feedback (
-  id uuid primary key default gen_random_uuid(),
-  customer_id uuid not null references customers,
-  order_id uuid unique references orders,
-  reservation_id uuid unique references reservations,
-  rating int not null check (rating between 1 and 5),
-  body text,
-  status text not null default 'new' check (status in ('new','in_progress','resolved')),
-  created_at timestamptz not null default now(),
-  check ((order_id is null) <> (reservation_id is null))
-);
-
-create table settings (key text primary key, value jsonb not null);
-
-create table notification_outbox (
-  id bigint generated always as identity primary key,
-  chat_id bigint not null,
-  payload jsonb not null,
-  attempts int not null default 0,
-  send_after timestamptz not null default now(),
-  sent_at timestamptz
+  check (requested_serving_at >= created_at + make_interval(hours => minimum_preparation_hours))
 );
 ```
+`preorder_windows`: `starts_at`, `ends_at`, `max_portions`, `is_closed`. Лимит проверяется в функции под блокировкой строки окна.
+
+## Бронирование
+| Таблица | Основные поля |
+|---|---|
+| `restaurant_zones` | `code`(`main_hall`,`bar`,`vip`,`terrace`), `name` jsonb, `is_active` |
+| `restaurant_tables` | `number` unique, `zone_id`, `is_window`, `min_guests`, `capacity`, `map_x`, `map_y`, `is_active` |
+| `reservations` | `code`, `user_id`, `table_id`, `guests`, `starts_at`, `ends_at`, `status`(`pending`,`confirmed`,`seated`,`completed`,`cancelled`,`no_show`), контакты, `comment`, `idempotency_key` |
+
+```sql
+create extension if not exists btree_gist;
+alter table reservations add constraint reservations_no_overlap
+  exclude using gist (table_id with =, tstzrange(starts_at, ends_at) with &&)
+  where (status in ('pending','confirmed','seated'));
+```
+
+## Прочее
+| Таблица | Основные поля |
+|---|---|
+| `promotions` | `code`, `percent` или `amount_uzs`, период, лимиты, `used` |
+| `loyalty_transactions` | `user_id`, `order_id`, `points`, `reason`; unique(order_id, reason) |
+| `loyalty_levels` | `name`, `threshold_points`, `benefits` |
+| `feedback` | `user_id`, `order_id`, `category`, `rating` 1–5, `message`, `reply`, `status`, `is_published` |
+| `notifications` | очередь (outbox): `user_id`, `channel`, `payload`, `attempts`, `sent_at` |
+| `ai_conversations`, `ai_messages` | диалоги; срок хранения в настройках |
+| `restaurant_settings` | `key`, `value` jsonb: длительность брони 2 ч, предзаказ 6 ч и выключатель, часы работы, AI |
 
 ## RLS
-Включить на **всех** таблицах; без политики доступа нет.
-| Данные | Гость | Персонал |
-|---|---|---|
-| категории, блюда, аллергены, столы, зоны, слоты | чтение активных | изменение: admin, manager |
-| брони, заказы, баллы, отзывы | только свои | admin, manager; kitchen и courier — через ограниченные view |
-| промокоды, настройки, outbox, staff | нет | admin (manager — промокоды) |
+Включён на всех таблицах. Публично читаются видимое меню, переводы, цены, зоны, слоты. Гость видит только свои заказы, брони, предзаказы, отзывы, баллы, диалоги. `staff` — операционные таблицы, `admin` — всё. `roles` меняет только `admin`.
 
-Занятость столов отдавать функцией, которая возвращает только `table_id`, без данных гостей.
-
-## Серверные функции (написать на этапе миграций)
-`get_busy_tables`, `create_reservation`, `reschedule_reservation`, `cancel_reservation`, `create_order`, `set_order_status`.
-`security definer` — только с `set search_path = ''` и проверкой прав внутри.
+Серверные функции: `create_order`, `set_order_status`, `create_reservation`, `reschedule_reservation`, `cancel_reservation`, `get_busy_tables`, `create_pre_order`. `security definer` — только с `set search_path = ''`.

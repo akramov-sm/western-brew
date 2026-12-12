@@ -6,7 +6,7 @@ description: Меню WESTERN BREW — категории, блюда, фото,
 # Меню ресторана
 
 ## Категории
-Breakfast, Steaks & Grill, Burgers, Main Courses, Desserts, Coffee, Tea, Cold Drinks, Signature Drinks.
+Breakfast, Starters, Salads, Steaks & Grill, Burgers, Main Courses, Desserts, Coffee, Tea, Cold Drinks, Signature Drinks, Soups (источник `data/menu/menu-source.psv`).
 Это начальные записи в БД (seed), а не константы в коде: админ может менять порядок и скрывать.
 
 ## Поля блюда

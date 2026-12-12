@@ -3,18 +3,21 @@
 ## Схема
 Браузер / Telegram Mini App → Next.js (Vercel) → Supabase (Postgres + RLS, Auth, Storage, Realtime) → outbox → Telegram Bot API.
 
-## Структура будущего кода
+## Структура кода
 ```
 src/
-  app/(site)/        публичные страницы
-  app/admin/  app/kds/
-  app/api/telegram/  вебхук и авторизация
-  features/{booking,menu,orders,loyalty,feedback,analytics}/
-  components/ui/     общие компоненты
-  lib/{supabase,telegram,i18n,validation}/
-supabase/migrations/
-tests/{unit,e2e}/
+  app/[locale]/        сайт (ru, uz, en); позже admin и Mini App
+  components/layout/   шапка, footer, переключатель языка
+  components/ui/       общие компоненты
+  components/motion/   анимации
+  features/            booking, menu, orders, pre-order, ai, ... (по мере фаз)
+  i18n/                локали и словари
+  proxy.ts             перенаправление на локаль
+data/menu/             источник меню
+scripts/               проверки данных
+supabase/migrations/   PHASE 3
 ```
+Словари свои, без i18n-библиотеки: трёх локалей и статических текстов для этого достаточно.
 
 ## Решения и причины
 - Критичные операции (бронь, заказ, слот, промокод, баллы) — функции Postgres: атомарность и защита от гонок.
@@ -23,7 +26,7 @@ tests/{unit,e2e}/
 - Уведомления через outbox: сбой Telegram не ломает операцию.
 - Telegram-вход: сервер проверяет `initData`, затем выдаёт сессию Supabase.
 
-## Зависимости (ставятся на этапе 1, сейчас не установлены)
+## Зависимости (фактически установленные — в `package.json`; остальные ставятся в своих фазах)
 | Пакет | Версия | Примечание |
 |---|---|---|
 | next, eslint-config-next | 16.5.1 | Node ≥ 20.9 |
