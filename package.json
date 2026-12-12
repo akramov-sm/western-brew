@@ -14,9 +14,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check:menu": "node scripts/check-menu.mjs",
     "pricing": "node scripts/build-pricing.mjs",
-    "check": "npm run check:menu && npm run db:seed && npm run db:test && npm run lint && npm run typecheck && npm run build",
+    "check": "npm run check:menu && npm run db:seed && npm run db:test && npm run test:telegram && npm run lint && npm run typecheck && npm run build",
     "db:seed": "node scripts/build-seed.mjs",
-    "db:test": "node scripts/test-db.mjs"
+    "db:test": "node scripts/test-db.mjs",
+    "test:telegram": "node scripts/test-telegram.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

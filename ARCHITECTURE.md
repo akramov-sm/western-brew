@@ -50,3 +50,7 @@ supabase/migrations/   PHASE 3
 ## Вход и заказы
 
 Вход, корзина и список заказов работают в браузере через `@supabase/supabase-js`; права проверяют RLS и серверные функции. Корзина лежит в localStorage, цены и сумму считает `create_order`. Оформление находится на `/cart`, история — на `/account` (отдельных `/checkout` и `/order/[code]` пока нет). Серверную сессию (`@supabase/ssr`) решить при создании админки.
+
+## Помощник и Telegram
+
+`POST /api/assistant` вызывает Gemini (`AI_PROVIDER=google`, `AI_MODEL`); инструменты только читают меню. Ограничение 10 запросов в минуту на IP хранится в памяти сервера. `POST /api/telegram/auth` проверяет подпись initData и выдаёт одноразовый токен входа Supabase; скрипт Telegram загружается только внутри Telegram.

@@ -152,5 +152,16 @@ export const uz: Dictionary = {
     reply: "Restoran javobi",
     categories: { food: "Taom", service: "Xizmat", delivery: "Yetkazib berish", booking: "Bron", other: "Boshqa" },
   },
+  assistant: {
+    nav: "Yordamchi",
+    title: "Menyu yordamchisi",
+    lead: "Taomlar, tarkibi va narxlari haqida so‘rang.",
+    question: "Savolingiz",
+    send: "Yuborish",
+    thinking: "O‘ylayapman…",
+    error: "Javob berib bo‘lmadi. Qayta urinib ko‘ring.",
+    limit: "So‘rovlar juda ko‘p. Bir daqiqa kuting.",
+    note: "Javoblarni sun’iy intellekt tayyorlaydi va xato qilishi mumkin. Allergenlarni xodimlardan aniqlang. Shaxsiy ma’lumot yozmang.",
+  },
   footer: { note: "Restoran konsepti. Narxlar va tarkib dastlabki." },
 };
