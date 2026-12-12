@@ -64,6 +64,6 @@
 
 ## Вручную
 1. Установить Node.js 24 LTS и GitHub CLI.
-2. Подтвердить допущения в `PROJECT_SPEC.md` и палитру.
+2. Подтвердить оставшиеся допущения в `PROJECT_SPEC.md`.
 3. Открывать Claude Code в папке `AI-Workspace`, чтобы Skills и `CLAUDE.md` подхватывались.
 4. Создать проекты Supabase, Vercel и Telegram-бота (на этапах из `TASKS.md`).
