@@ -3,14 +3,12 @@ import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { containerClass, Section } from "@/components/ui/section";
-import { DishCard } from "@/features/menu/dish-card";
 import { getMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 const heading = "text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight";
-const featuredSlugs = ["tomahawk-steak", "western-signature-burger", "western-sunset"];
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -18,7 +16,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = getDictionary(locale);
   const menu = await getMenu(locale);
   const signature = menu.find((item) => item.isPreOrder);
-  const featured = menu.filter((item) => featuredSlugs.includes(item.slug));
 
   return (
     <>
@@ -62,17 +59,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </Reveal>
         </Section>
       )}
-
-      <Section>
-        <h2 className={heading}>{t.featured.title}</h2>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((item) => (
-            <li key={item.slug}>
-              <DishCard item={item} locale={locale} placeholder={t.dish.photoSoon} preOrderLabel={t.signature.badge} />
-            </li>
-          ))}
-        </ul>
-      </Section>
 
       <Section>
         <Reveal>

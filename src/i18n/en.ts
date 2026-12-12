@@ -50,7 +50,6 @@ export const en: Dictionary = {
     city: "Tashkent, Uzbekistan",
     pending: "The address, phone number and opening hours will be published before opening.",
   },
-  featured: { title: "From the menu" },
   menuPage: {
     search: "Search by name or ingredient",
     maxPrice: "Price up to",

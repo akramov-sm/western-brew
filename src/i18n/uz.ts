@@ -50,7 +50,6 @@ export const uz: Dictionary = {
     city: "Toshkent, Oʻzbekiston",
     pending: "Manzil, telefon va ish vaqti ochilishdan oldin eʼlon qilinadi.",
   },
-  featured: { title: "Menyudan tanlov" },
   menuPage: {
     search: "Nomi yoki tarkibi boʻyicha qidirish",
     maxPrice: "Narxi gacha",
