@@ -1,0 +1,163 @@
+// Прогоняет миграции, seed и проверки правил на локальном Postgres (PGlite).
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { btree_gist } from "@electric-sql/pglite/contrib/btree_gist";
+
+const read = (path) => readFileSync(new URL(`../supabase/${path}`, import.meta.url), "utf8");
+const db = new PGlite({ extensions: { btree_gist } });
+await db.exec(read("tests/stubs.sql"));
+for (const file of readdirSync(new URL("../supabase/migrations", import.meta.url)).sort()) {
+  await db.exec(read(`migrations/${file}`));
+}
+await db.exec(read("seed.sql"));
+await db.exec(read("seed.sql")); // повторный запуск не должен ничего дублировать
+
+const one = async (sql, params) => Object.values((await db.query(sql, params)).rows[0] ?? {})[0];
+const [alice, bob, chef, boss] = [randomUUID(), randomUUID(), randomUUID(), randomUUID()];
+for (const id of [alice, bob, chef, boss]) await db.query("insert into auth.users (id) values ($1)", [id]);
+await db.query("insert into public.roles values ($1, 'staff'), ($2, 'admin')", [chef, boss]);
+
+const as = async (user) => {
+  await db.exec("reset role");
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [user ?? ""]);
+  await db.exec(`set role ${user ? "authenticated" : "anon"}`);
+};
+const admin = async () => db.exec("reset role");
+const fails = (promise, message) => assert.rejects(promise, (error) => error.message.includes(message), message);
+
+let passed = 0;
+const check = async (name, run) => {
+  await run();
+  passed += 1;
+  console.log(`ok - ${name}`);
+};
+
+const later = (hours) => new Date(Date.now() + hours * 3_600_000).toISOString();
+const itemId = (slug) => one("select id from public.menu_items where slug = $1", [slug]);
+
+await check("seed: 194 позиции, 12 категорий, одна цена на позицию", async () => {
+  assert.equal(await one("select count(*)::int from public.menu_items"), 194);
+  assert.equal(await one("select count(*)::int from public.menu_categories"), 12);
+  assert.equal(await one("select count(*)::int from public.menu_item_prices"), 194);
+});
+
+await check("RLS включён на всех таблицах", async () => {
+  assert.equal(await one("select count(*)::int from pg_tables where schemaname = 'public' and not rowsecurity"), 0);
+});
+
+await check("гость читает меню, но не пишет и не видит заказы", async () => {
+  await as(null);
+  assert.equal(await one("select count(*)::int from public.menu_items"), 194);
+  await fails(db.query("update public.menu_item_prices set price_uzs = 1"), "permission denied");
+  await fails(db.query("select * from public.orders"), "permission denied");
+  await fails(db.query("select public.create_order('pickup', '[]', 'a', '1', gen_random_uuid())"), "permission denied");
+});
+
+await check("клиент не может менять цены и выдать себе роль", async () => {
+  await as(alice);
+  await db.query("update public.menu_item_prices set price_uzs = 1");
+  await admin();
+  assert.equal(await one("select count(*)::int from public.menu_item_prices where price_uzs = 1"), 0);
+  await as(alice);
+  await fails(db.query("insert into public.roles values ($1, 'admin')", [alice]), "row-level security");
+  await fails(db.query("update public.profiles set telegram_id = 1"), "permission denied");
+});
+
+await admin();
+const zone = await one("select id from public.restaurant_zones where code = 'main_hall'");
+await db.query(
+  "insert into public.restaurant_tables (number, zone_id, capacity, map_x, map_y) values (1, $1, 4, 0, 0)",
+  [zone],
+);
+const startsAt = later(48);
+const reserve = (start, guests = 2, key = randomUUID()) =>
+  one("select public.create_reservation($1, $2, 'Guest', '+998', $3)", [start, guests, key]);
+
+let reservation;
+await check("бронь: идемпотентность, двойная бронь и вместимость", async () => {
+  await as(alice);
+  const key = randomUUID();
+  reservation = await reserve(startsAt, 2, key);
+  assert.equal(await reserve(startsAt, 2, key), reservation);
+  await as(bob);
+  await fails(reserve(startsAt), "no_tables_available");
+  await fails(reserve(later(72), 9), "no_tables_available");
+  await fails(reserve(later(-1)), "time_in_past");
+  assert.equal(await one("select count(*)::int from public.reservations"), 0); // чужие не видны
+  await fails(db.query("select public.cancel_reservation($1)", [reservation]), "cannot_cancel");
+});
+
+await check("неудачный перенос сохраняет прежнюю бронь", async () => {
+  await as(bob);
+  const other = later(96);
+  await reserve(other);
+  await as(alice);
+  await fails(db.query("select public.reschedule_reservation($1, $2)", [reservation, other]), "no_tables_available");
+  assert.equal(new Date(await one("select starts_at from public.reservations where id = $1", [reservation])).toISOString(), startsAt);
+  await db.query("select public.cancel_reservation($1)", [reservation]);
+});
+
+await admin();
+const lamb = await itemId("grilled-lamb-neck-with-whole-roasted-potatoes");
+const ribeye = await itemId("ribeye-steak");
+const preOrder = (at, portions = 1) =>
+  one("select public.create_pre_order($1, $2, $3, 'Guest', '+998', $4)", [lamb, portions, at, randomUUID()]);
+
+await check("предзаказ: не раньше чем за 6 часов, цена из базы", async () => {
+  await as(alice);
+  await fails(preOrder(later(5.98)), "too_early");
+  const id = await preOrder(later(6.02));
+  assert.equal(Number(await one("select unit_price_uzs from public.pre_orders where id = $1", [id])), 500_000);
+  await fails(db.query("select public.set_pre_order_status($1, 'confirmed')", [id]), "forbidden");
+  await as(chef);
+  await fails(db.query("select public.set_pre_order_status($1, 'ready')", [id]), "invalid_transition");
+  await db.query("select public.set_pre_order_status($1, 'confirmed')", [id]);
+});
+
+await check("предзаказ: лимит и закрытие интервала", async () => {
+  await admin();
+  await db.query("insert into public.preorder_windows (starts_at, ends_at, max_portions) values ($1, $2, 2)", [later(30), later(32)]);
+  await db.query("insert into public.preorder_windows (starts_at, ends_at, is_closed) values ($1, $2, true)", [later(40), later(42)]);
+  await as(alice);
+  await preOrder(later(31), 2);
+  await fails(preOrder(later(31)), "interval_full");
+  await fails(preOrder(later(41)), "interval_closed");
+});
+
+await admin();
+const slot = await one(
+  "insert into public.delivery_slots (starts_at, ends_at, capacity) values ($1, $2, 1) returning id",
+  [later(3), later(4)],
+);
+const order = (items, type = "delivery") =>
+  one("select public.create_order($1, $2::jsonb, 'Guest', '+998', $3, $4, 'Tashkent')", [
+    type,
+    JSON.stringify(items),
+    randomUUID(),
+    type === "delivery" ? slot : null,
+  ]);
+
+let orderId;
+await check("заказ: сумма считается на сервере, лимит слота соблюдается", async () => {
+  await as(alice);
+  await fails(order([{ item_id: lamb, qty: 1 }], "pickup"), "item_unavailable");
+  orderId = await order([{ item_id: ribeye, qty: 2, doneness: "medium", unit_price_uzs: 1 }]);
+  assert.equal(Number(await one("select total_uzs from public.orders where id = $1", [orderId])), 590_000);
+  await fails(order([{ item_id: ribeye, qty: 1 }]), "slot_unavailable");
+});
+
+await check("статусы заказа и освобождение слота", async () => {
+  await as(bob);
+  assert.equal(await one("select count(*)::int from public.order_items"), 0);
+  await fails(db.query("select public.set_order_status($1, 'cancelled')", [orderId]), "forbidden");
+  await as(chef);
+  await fails(db.query("select public.set_order_status($1, 'delivered')", [orderId]), "invalid_transition");
+  await db.query("select public.set_order_status($1, 'cancelled')", [orderId]);
+  await admin();
+  assert.equal(await one("select booked from public.delivery_slots where id = $1", [slot]), 0);
+});
+
+console.log(`пройдено проверок: ${passed}`);
+await db.close();

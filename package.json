@@ -14,7 +14,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check:menu": "node scripts/check-menu.mjs",
     "pricing": "node scripts/build-pricing.mjs",
-    "check": "npm run check:menu && npm run lint && npm run typecheck && npm run build"
+    "check": "npm run check:menu && npm run db:seed && npm run db:test && npm run lint && npm run typecheck && npm run build",
+    "db:seed": "node scripts/build-seed.mjs",
+    "db:test": "node scripts/test-db.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -24,6 +26,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",

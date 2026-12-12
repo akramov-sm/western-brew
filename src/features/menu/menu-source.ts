@@ -2,37 +2,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cache } from "react";
 import type { Locale } from "@/i18n/config";
+import meta from "../../../data/menu/meta.json";
+import { slugify } from "./slug";
 import type { Category, MenuItem } from "./types";
 
 // До PHASE 3 меню читается на сервере из data/menu; затем источником станет база.
-const categoryNames: Record<string, Record<Locale, string>> = {
-  breakfast: { ru: "Завтраки", uz: "Nonushta", en: "Breakfast" },
-  starters: { ru: "Закуски", uz: "Gazaklar", en: "Starters" },
-  salads: { ru: "Салаты", uz: "Salatlar", en: "Salads" },
-  "steaks-grill": { ru: "Стейки и гриль", uz: "Steyk va gril", en: "Steaks & Grill" },
-  burgers: { ru: "Бургеры", uz: "Burgerlar", en: "Burgers" },
-  "main-courses": { ru: "Горячие блюда", uz: "Asosiy taomlar", en: "Main Courses" },
-  soups: { ru: "Супы", uz: "Shoʻrvalar", en: "Soups" },
-  desserts: { ru: "Десерты", uz: "Shirinliklar", en: "Desserts" },
-  coffee: { ru: "Кофе", uz: "Qahva", en: "Coffee" },
-  tea: { ru: "Чай", uz: "Choy", en: "Tea" },
-  "cold-drinks": { ru: "Холодные напитки", uz: "Sovuq ichimliklar", en: "Cold Drinks" },
-  "signature-drinks": { ru: "Фирменные напитки", uz: "Firmaviy ichimliklar", en: "Signature Drinks" },
-};
-
-// Говяжьи стейки, для которых уместен выбор прожарки.
-const donenessItems = new Set([
-  "Ribeye Steak",
-  "New York Striploin",
-  "Filet Mignon",
-  "T-Bone Steak",
-  "Tomahawk Steak",
-  "Beef Tenderloin Steak",
-  "Porterhouse Steak",
-  "Picanha Steak",
-  "Flat Iron Steak",
-]);
-const preOrderItem = "Grilled Lamb Neck with Whole Roasted Potatoes";
+const categoryNames: Record<string, Record<Locale, string>> = meta.categories;
+const donenessItems = new Set(meta.donenessItems);
 
 const readRows = (name: string) =>
   readFileSync(join(process.cwd(), "data/menu", name), "utf8")
@@ -40,14 +16,6 @@ const readRows = (name: string) =>
     .split("\n")
     .slice(1)
     .map((line) => line.split("|"));
-
-const slugify = (value: string) =>
-  value
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 export const getCategories = (locale: Locale): Category[] =>
   Object.entries(categoryNames).map(([slug, names]) => ({ slug, name: names[locale] }));
@@ -75,7 +43,7 @@ export const getMenu = cache((locale: Locale): MenuItem[] => {
       size,
       priceUzs: Number(price),
       image: existsSync(join(process.cwd(), "public", image)) ? image : null,
-      isPreOrder: name === preOrderItem,
+      isPreOrder: name === meta.preOrderItem,
       hasDoneness: donenessItems.has(name),
     };
   });
