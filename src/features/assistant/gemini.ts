@@ -25,11 +25,6 @@ const declarations = [
       },
     },
   },
-  {
-    name: "show_dishes",
-    description: "Показать гостю карточки блюд, которые ты советуешь (не больше 4).",
-    parameters: { type: "OBJECT", properties: { slugs: { type: "ARRAY", items: { type: "STRING" } } }, required: ["slugs"] },
-  },
 ];
 
 const languages: Record<Locale, string> = { ru: "русский", uz: "o‘zbek", en: "English" };
@@ -40,14 +35,13 @@ export async function askAssistant(locale: Locale, turns: Turn[], key: string, m
     "Ты помощник гостя ресторана WESTERN BREW в Ташкенте. Помогаешь только с меню, бронью, предзаказом и заказом.",
     `Отвечай коротко, простым текстом без разметки. Язык по умолчанию: ${languages[locale]}; отвечай на языке гостя.`,
     "Блюда, состав и цены бери только из search_menu. Ничего не придумывай.",
-    "Когда советуешь блюда, обязательно вызови show_dishes с их slug, чтобы гость увидел карточки.",
+    "Названия блюд пиши точно как в поле name, без перевода: по ним сайт показывает гостю карточки.",
     "Аллергены, калории, адрес, телефон и часы работы не подтверждены: так и говори, при аллергии советуй уточнить у персонала.",
     "Ты не оформляешь и не отменяешь заказы и брони и не меняешь цены. Для брони есть страница «Бронирование», для бараньей шеи — «Предзаказ» (минимум за 6 часов).",
     `Коды категорий: ${categories.map((c) => `${c.slug} (${c.name})`).join(", ")}.`,
   ].join("\n");
 
   const contents: Content[] = turns.map((turn) => ({ role: turn.role === "user" ? "user" : "model", parts: [{ text: turn.text }] }));
-  const suggestions: Suggestion[] = [];
   const text = (value: unknown) => (typeof value === "string" ? value.toLowerCase() : "");
 
   function run(call: Call) {
@@ -67,17 +61,16 @@ export async function askAssistant(locale: Locale, turns: Turn[], key: string, m
         items: found.slice(0, 20).map(({ slug, name, ingredients, priceUzs, size }) => ({ slug, name, ingredients, priceUzs, size })),
       };
     }
-    if (call.name === "show_dishes" && Array.isArray(args.slugs)) {
-      for (const slug of args.slugs.slice(0, 4)) {
-        const item = menu.find((entry) => entry.slug === slug);
-        if (item && !suggestions.some((entry) => entry.slug === slug)) {
-          const { name, priceUzs, hasDoneness, isPreOrder } = item;
-          suggestions.push({ slug: item.slug, name, priceUzs, hasDoneness, isPreOrder });
-        }
-      }
-      return { shown: suggestions.length };
-    }
     return { error: "unknown_function" };
+  }
+
+  // Карточки строятся из названий в ответе и только по настоящему меню.
+  function mentioned(reply: string): Suggestion[] {
+    const lower = reply.toLowerCase();
+    return menu
+      .filter((item) => lower.includes(item.name.toLowerCase()))
+      .slice(0, 4)
+      .map(({ slug, name, priceUzs, hasDoneness, isPreOrder }) => ({ slug, name, priceUzs, hasDoneness, isPreOrder }));
   }
 
   // Ограниченное число шагов, чтобы запрос не зациклился и не расходовал лимит.
@@ -100,7 +93,7 @@ export async function askAssistant(locale: Locale, turns: Turn[], key: string, m
     if (calls.length === 0) {
       const reply = parts.filter((part) => !part.thought).map((part) => part.text ?? "").join("").trim();
       if (!reply) throw new Error("gemini_empty");
-      return { reply, suggestions };
+      return { reply, suggestions: mentioned(reply) };
     }
     // Ответ модели возвращается как есть: в нём подписи рассуждений для следующего шага.
     contents.push(content as Content);
