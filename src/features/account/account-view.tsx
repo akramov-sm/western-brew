@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
@@ -8,6 +9,7 @@ import { getSupabase, isShopEnabled } from "@/lib/supabase";
 import { AuthForm } from "./auth-form";
 import { buttonClass } from "./fields";
 import { MyBookings } from "./my-bookings";
+import { useRoles } from "./use-roles";
 import { useSession } from "./use-session";
 
 type Order = {
@@ -90,6 +92,7 @@ function Orders({ locale, userId }: { locale: Locale; userId: string }) {
 export function AccountView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).shop;
   const session = useSession();
+  const roles = useRoles(session?.user.id);
   if (!isShopEnabled) return <p>{t.unavailable}</p>;
   if (session === undefined) return <p>{t.loading}</p>;
   if (!session) return <AuthForm locale={locale} />;
@@ -98,6 +101,9 @@ export function AccountView({ locale }: { locale: Locale }) {
     <div className="space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="font-semibold">{session.user.email}</p>
+        {roles && roles.some((role) => role !== "customer") && (
+          <Link href={`/${locale}/admin`} className="min-h-11 font-bold underline">Админ-панель</Link>
+        )}
         <button type="button" onClick={() => getSupabase().auth.signOut()} className={buttonClass}>{t.signOut}</button>
       </div>
       <Orders key={session.user.id} locale={locale} userId={session.user.id} />

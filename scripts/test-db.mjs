@@ -173,5 +173,18 @@ await check("демо-схема зала применяется повторн�
   assert.equal(await one("select count(*)::int from public.restaurant_tables"), 14);
 });
 
+await check("персонал ведёт бронь, клиент не может; цены меняет только admin", async () => {
+  await as(alice);
+  const id = await reserve(later(200));
+  await fails(db.query("select public.set_reservation_status($1, 'seated')", [id]), "forbidden");
+  await as(chef);
+  await db.query("select public.set_reservation_status($1, 'seated')", [id]);
+  await fails(db.query("select public.set_reservation_status($1, 'no_show')", [id]), "invalid_transition");
+  await fails(db.query("insert into public.menu_item_prices (item_id, price_uzs) values ($1, 1)", [ribeye]), "row-level security");
+  await as(boss);
+  await db.query("insert into public.menu_item_prices (item_id, price_uzs, status) values ($1, 300000, 'approved')", [ribeye]);
+  await db.query("insert into public.delivery_slots (starts_at, ends_at, capacity) values ($1, $2, 3)", [later(8), later(9)]);
+});
+
 console.log(`пройдено проверок: ${passed}`);
 await db.close();
