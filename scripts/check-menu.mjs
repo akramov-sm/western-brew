@@ -1,5 +1,6 @@
 // Проверяет источник меню: количество позиций, нумерацию, цены и дубли.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { slugify } from "../src/features/menu/slug.ts";
 
 const expected = {
   breakfast: 16, starters: 15, salads: 16, "steaks-grill": 16, burgers: 16,
@@ -51,7 +52,36 @@ for (const [category, count] of Object.entries(expected)) {
   if (counts[category] !== count) errors.push(`${category}: ${counts[category] ?? 0} вместо ${count}`);
 }
 
+const slugs = new Set();
+for (const [category, , name] of rows) {
+  if (!name) continue;
+  const base = slugify(name);
+  slugs.add(slugs.has(base) ? `${base}-${category}` : base);
+}
+const photoIndex = JSON.parse(readFileSync(new URL("../data/menu/concept-photos.json", import.meta.url), "utf8"));
+const photos = Object.entries(photoIndex);
+const photoPaths = new Set();
+for (const [slug, path] of photos) {
+  if (!slugs.has(slug)) errors.push(`фото неизвестной позиции: ${slug}`);
+  if (typeof path !== "string" || !/^\/images\/(menu|experience)\/[a-z0-9-]+\.webp$/.test(path)) {
+    errors.push(`некорректный путь фото: ${slug}`);
+    continue;
+  }
+  if (photoPaths.has(path)) errors.push(`одно фото для нескольких блюд: ${path}`);
+  photoPaths.add(path);
+  const file = new URL(`../public${path}`, import.meta.url);
+  if (!existsSync(file)) {
+    errors.push(`фото отсутствует: ${path}`);
+    continue;
+  }
+  const header = readFileSync(file).subarray(0, 12);
+  if (header.toString("ascii", 0, 4) !== "RIFF" || header.toString("ascii", 8, 12) !== "WEBP") {
+    errors.push(`фото не в формате WebP: ${path}`);
+  }
+}
+
 console.log(`позиций: ${rows.length}, категорий: ${Object.keys(counts).length}`);
+console.log(`локальные концептуальные фото: ${photos.length} из ${rows.length}`);
 for (const [name, places] of names) {
   if (places.length > 1) console.log(`повтор названия: ${name} -> ${places.join("; ")}`);
 }
