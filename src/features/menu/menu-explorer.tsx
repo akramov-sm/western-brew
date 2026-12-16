@@ -7,6 +7,7 @@ import { formatPrice } from "@/i18n/format";
 import type { Dictionary } from "@/i18n/ru";
 import { CategoryNav } from "./category-nav";
 import { DishCard } from "./dish-card";
+import { favoritesLabel, useFavorites } from "./favorites";
 import { filterMenu, parseFilters, priceLimits, sortOptions } from "./filter";
 import type { Category, MenuItem } from "./types";
 
@@ -17,7 +18,7 @@ export type ExplorerProps = {
   t: Pick<Dictionary, "menuPage" | "dish" | "signature">;
 };
 
-const field = "min-h-12 w-full rounded border border-walnut/30 bg-white px-3";
+const field = "min-h-12 w-full border border-walnut/30 bg-ivory px-3";
 
 export function MenuExplorer(props: ExplorerProps) {
   const params = useSearchParams();
@@ -25,8 +26,11 @@ export function MenuExplorer(props: ExplorerProps) {
 }
 
 export function MenuView({ items, categories, locale, t, query }: ExplorerProps & { query: string }) {
-  const filters = parseFilters(new URLSearchParams(query));
-  const found = filterMenu(items, filters);
+  const params = new URLSearchParams(query);
+  const filters = parseFilters(params);
+  const favoritesOnly = params.get("saved") === "1";
+  const favorites = new Set(useFavorites());
+  const found = filterMenu(favoritesOnly ? items.filter((item) => favorites.has(item.slug)) : items, filters);
   const groups = categories
     .map((category) => ({ ...category, items: found.filter((item) => item.category === category.slug) }))
     .filter((group) => group.items.length > 0);
@@ -44,7 +48,7 @@ export function MenuView({ items, categories, locale, t, query }: ExplorerProps 
       <form
         role="search"
         onSubmit={(event) => event.preventDefault()}
-        className={`${containerClass} grid gap-3 py-8 sm:grid-cols-[2fr_1fr_1fr]`}
+        className={`${containerClass} grid gap-4 border-b border-walnut/15 py-8 sm:grid-cols-[2fr_1fr_1fr]`}
       >
         <label className="text-sm font-semibold">
           {t.menuPage.search}
@@ -72,9 +76,13 @@ export function MenuView({ items, categories, locale, t, query }: ExplorerProps 
           </select>
         </label>
       </form>
-      <p role="status" className={`${containerClass} pb-4 text-sm text-muted`}>
-        {t.menuPage.found}: {found.length}
-      </p>
+      <div className={`${containerClass} flex flex-wrap items-center justify-between gap-4 py-4`}>
+        <p role="status" className="text-sm text-muted">{t.menuPage.found}: {found.length}</p>
+        <button type="button" aria-pressed={favoritesOnly} onClick={() => update("saved", favoritesOnly ? "" : "1")}
+          className="min-h-11 border border-walnut/25 px-4 text-sm font-bold aria-pressed:bg-espresso aria-pressed:text-cream">
+          {favoritesLabel[locale]}
+        </button>
+      </div>
 
       {groups.length > 0 ? (
         <>
@@ -82,13 +90,13 @@ export function MenuView({ items, categories, locale, t, query }: ExplorerProps 
           <div className={`${containerClass} pb-24`}>
             {groups.map((group) => (
               <section key={group.slug} id={group.slug} aria-labelledby={`${group.slug}-title`} className="menu-group pt-14">
-                <h2 id={`${group.slug}-title`} className="text-3xl font-bold">
+                <h2 id={`${group.slug}-title`} className="experience-heading border-b border-walnut/20 pb-4">
                   {group.name}
                 </h2>
-                <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {group.items.map((item) => (
                     <li key={item.slug}>
-                      <DishCard item={item} locale={locale} placeholder={t.dish.photoSoon} preOrderLabel={t.signature.badge} />
+                      <DishCard item={item} locale={locale} preOrderLabel={t.signature.badge} />
                     </li>
                   ))}
                 </ul>

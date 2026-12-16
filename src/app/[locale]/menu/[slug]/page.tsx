@@ -6,6 +6,7 @@ import { containerClass, Section } from "@/components/ui/section";
 import { AddToCart } from "@/features/cart/add-to-cart";
 import { DishCard } from "@/features/menu/dish-card";
 import { DishPhoto } from "@/features/menu/dish-photo";
+import { FavoriteButton } from "@/features/menu/favorites";
 import { getCategories, getMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
@@ -46,10 +47,13 @@ export default async function DishPage({ params }: Props) {
           <Link href={`/${locale}/menu#${item.category}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-brass">
             ← {category?.name}
           </Link>
-          <div className="mt-4 grid gap-10 lg:grid-cols-2">
-            <DishPhoto item={item} placeholder={t.dish.photoSoon} sizes="(min-width: 1024px) 570px, 100vw" priority />
+          <div className={item.image ? "mt-4 grid gap-10 lg:grid-cols-[1.15fr_1fr]" : "mt-4 max-w-2xl"}>
+            <DishPhoto item={item} sizes="(min-width: 1024px) 570px, 100vw" priority />
             <div>
-              <h1 className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-tight">{item.name}</h1>
+              <div className="flex items-start justify-between gap-3">
+                <h1 className="text-[clamp(2rem,4.2vw,4rem)] font-extrabold leading-tight tracking-tight wrap-anywhere">{item.name}</h1>
+                <FavoriteButton slug={item.slug} name={item.name} locale={locale} />
+              </div>
               <p className="mt-4 text-3xl font-extrabold tabular-nums text-brass">{formatPrice(item.priceUzs, locale)}</p>
               <h2 className="mt-8 font-bold">{t.dish.ingredients}</h2>
               <p className="mt-2 max-w-prose text-cream/85">{item.ingredients}</p>
@@ -84,7 +88,7 @@ export default async function DishPage({ params }: Props) {
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((entry) => (
             <li key={entry.slug}>
-              <DishCard item={entry} locale={locale} placeholder={t.dish.photoSoon} preOrderLabel={t.signature.badge} />
+              <DishCard item={entry} locale={locale} preOrderLabel={t.signature.badge} />
             </li>
           ))}
         </ul>

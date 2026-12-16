@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cache } from "react";
 import type { Locale } from "@/i18n/config";
+import conceptPhotos from "../../../data/menu/concept-photos.json";
 import meta from "../../../data/menu/meta.json";
 import { loadDatabaseCatalog } from "./menu-database";
 import { slugify } from "./slug";
@@ -54,13 +55,18 @@ export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
 
   return items.map(({ photo, ...item }) => {
     const list = item.ingredients.map((ingredient) => ingredient[locale] || ingredient.ru).join(", ");
-    const image = `/images/menu/${item.slug}.jpg`;
+    const conceptPhoto = (conceptPhotos as Record<string, string>)[item.slug];
+    const localPhotos = [
+      `/images/menu/${item.slug}.webp`,
+      `/images/menu/${item.slug}.jpg`,
+    ];
+    const localPhoto = conceptPhoto ?? localPhotos.find((image) => existsSync(join(process.cwd(), "public", image)));
 
     return {
       ...item,
       name: item.name[locale],
       ingredients: list.charAt(0).toUpperCase() + list.slice(1),
-      image: photo ?? (existsSync(join(process.cwd(), "public", image)) ? image : null),
+      image: photo ?? localPhoto ?? null,
     };
   });
 });
