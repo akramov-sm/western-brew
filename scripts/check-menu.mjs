@@ -4,9 +4,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { slugify } from "../src/features/menu/slug.ts";
 
 const expected = {
-  breakfast: 16, starters: 15, salads: 16, "steaks-grill": 16, burgers: 16,
-  "main-courses": 16, desserts: 19, coffee: 15, tea: 16, "cold-drinks": 18,
-  "signature-drinks": 15, soups: 16,
+  breakfast: 16, starters: 15, salads: 16, "steaks-grill": 16, burgers: 15,
+  "main-courses": 15, desserts: 18, coffee: 15, tea: 15, "cold-drinks": 17,
+  "signature-drinks": 14, soups: 16,
 };
 
 const url = new URL("../data/menu/menu-source.psv", import.meta.url);
@@ -94,10 +94,11 @@ for (const slug of hiddenSlugs) {
 }
 const publicItems = [...slugs].filter(([slug]) => !hiddenSlugs.has(slug));
 const publicCategories = new Set(publicItems.map(([, category]) => category));
-if (publicItems.length !== 78) errors.push(`витрина: ${publicItems.length} позиций вместо 78`);
+if (publicItems.length !== 72) errors.push(`витрина: ${publicItems.length} позиций вместо 72`);
 if (publicCategories.size !== Object.keys(expected).length) errors.push("на витрине есть пустая категория");
 if (hiddenSlugs.has("grilled-lamb-neck-with-whole-roasted-potatoes")) errors.push("фирменное блюдо скрыто");
 const publicPhotos = publicItems.filter(([slug]) => photoIndex[slug]).length;
+if (publicPhotos !== publicItems.length) errors.push("на витрине есть позиции без локального фото");
 console.log(`витрина: ${publicItems.length} позиций, фото ${publicPhotos}, категорий ${publicCategories.size}`);
 console.log(`позиций: ${rows.length}, категорий: ${Object.keys(counts).length}`);
 console.log(`локальные концептуальные фото: ${photos.length} из ${rows.length}`);

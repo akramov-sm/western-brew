@@ -77,7 +77,6 @@ burgers|12|Black Angus Burger|Котлета Black Angus, сыр, салат, ф
 burgers|13|Caramelized Onion Burger|Говядина, карамелизированный лук, сыр, соус||115000
 burgers|14|Southern Fried Chicken Burger|Панированная курица, булочка, салат, соус||100000
 burgers|15|Pulled Beef Burger|Томлёная говядина, булочка, BBQ-соус, салат||130000
-burgers|16|Classic Veggie Burger|Овощная котлета, булочка, томат, огурец, салат, соус||75000
 main-courses|1|Beef Stroganoff|Говядина, шампиньоны, сливочный соус, картофельное пюре||110000
 main-courses|2|Chicken Parmigiana|Куриное филе, томатный соус, моцарелла, пармезан||105000
 main-courses|3|Grilled Salmon with Vegetables|Лосось, кабачок, брокколи, морковь, лимонный соус||160000
@@ -86,14 +85,13 @@ main-courses|5|Chicken Alfredo|Курица, паста, сливки, парм�
 main-courses|6|Lamb Shank with Mashed Potatoes|Баранья голяшка, картофельное пюре, мясной соус||170000
 main-courses|7|Beef Meatballs with Creamy Sauce|Говяжьи фрикадельки, сливочный соус, зелень||100000
 main-courses|8|Grilled Chicken with Rice|Куриное филе, рис, овощи, специи||95000
-main-courses|9|Slow Cooked Beef Brisket|Томлёная говяжья грудинка, картофель, BBQ-соус||145000
-main-courses|10|Creamy Mushroom Chicken|Курица, шампиньоны, сливки, зелень||100000
-main-courses|11|BBQ Beef Ribs|Говяжьи рёбра, BBQ-соус, картофельный гарнир||170000
-main-courses|12|Seafood Linguine|Лингвини, креветки, кальмары, сливочно-чесночный соус||135000
-main-courses|13|Chicken Schnitzel|Куриное филе, панировка, лимон, картофель||100000
-main-courses|14|Beef Lasagna|Говяжий фарш, паста, томатный соус, сыр||105000
-main-courses|15|Lamb Tagliatelle|Баранина, паста, томатный соус, пармезан||115000
-main-courses|16|Tomato Basil Pasta|Паста, томаты, базилик, чеснок, оливковое масло||85000
+main-courses|9|Creamy Mushroom Chicken|Курица, шампиньоны, сливки, зелень||100000
+main-courses|10|BBQ Beef Ribs|Говяжьи рёбра, BBQ-соус, картофельный гарнир||170000
+main-courses|11|Seafood Linguine|Лингвини, креветки, кальмары, сливочно-чесночный соус||135000
+main-courses|12|Chicken Schnitzel|Куриное филе, панировка, лимон, картофель||100000
+main-courses|13|Beef Lasagna|Говяжий фарш, паста, томатный соус, сыр||105000
+main-courses|14|Lamb Tagliatelle|Баранина, паста, томатный соус, пармезан||115000
+main-courses|15|Tomato Basil Pasta|Паста, томаты, базилик, чеснок, оливковое масло||85000
 desserts|1|Classic New York Cheesecake|Сливочный сыр, сливки, яйца, сахар, песочная основа||70000
 desserts|2|Chocolate Fondant|Тёмный шоколад, сливочное масло, яйца, мука||85000
 desserts|3|Tiramisu|Маскарпоне, савоярди, кофе, какао||80000
@@ -106,13 +104,12 @@ desserts|9|Belgian Chocolate Waffles|Вафли, шоколад, сливки, �
 desserts|10|Vanilla Ice Cream with Caramel|Ванильное мороженое, карамельный соус||55000
 desserts|11|Basque Burnt Cheesecake|Сливочный сыр, сливки, яйца, сахар||85000
 desserts|12|Chocolate Mousse|Тёмный шоколад, сливки, какао||70000
-desserts|13|Lemon Tart|Лимонный крем, песочная основа, меренга||70000
-desserts|14|Strawberry Pavlova|Меренга, сливки, свежая клубника||85000
-desserts|15|Carrot Cake|Морковь, орехи, корица, сливочный крем||65000
-desserts|16|Strawberry Cheesecake|Сливочный сыр, клубничное пюре, сливки, песочная основа||70000
-desserts|17|Pistachio Cheesecake|Сливочный сыр, фисташковая паста, сливки, песочная основа||70000
-desserts|18|Chocolate Cheesecake|Сливочный сыр, тёмный шоколад, какао, песочная основа||70000
-desserts|19|Seasonal Fruit Sorbet|Сезонные фрукты, фруктовое пюре, сахар||45000
+desserts|13|Strawberry Pavlova|Меренга, сливки, свежая клубника||85000
+desserts|14|Carrot Cake|Морковь, орехи, корица, сливочный крем||65000
+desserts|15|Strawberry Cheesecake|Сливочный сыр, клубничное пюре, сливки, песочная основа||70000
+desserts|16|Pistachio Cheesecake|Сливочный сыр, фисташковая паста, сливки, песочная основа||70000
+desserts|17|Chocolate Cheesecake|Сливочный сыр, тёмный шоколад, какао, песочная основа||70000
+desserts|18|Seasonal Fruit Sorbet|Сезонные фрукты, фруктовое пюре, сахар||45000
 coffee|1|Espresso|Кофейные зёрна, вода|30 ml|30000
 coffee|2|Double Espresso|Двойная порция эспрессо|60 ml|40000
 coffee|3|Americano|Эспрессо, горячая вода|200 ml|35000
@@ -134,16 +131,15 @@ tea|3|Jasmine Green Tea|Зелёный чай, жасмин|400 ml|45000
 tea|4|Sencha Green Tea|Японский зелёный чай|400 ml|50000
 tea|5|Moroccan Mint Tea|Зелёный чай, свежая мята|400 ml|55000
 tea|6|Chamomile Tea|Ромашка|400 ml|45000
-tea|7|Ginger & Lemon Tea|Имбирь, лимон, мёд|400 ml|55000
-tea|8|Berry Tea|Ягодная смесь, фруктовая основа|400 ml|60000
-tea|9|Masala Chai|Чёрный чай, молоко, кардамон, корица, имбирь|250 ml|55000
-tea|10|Thyme Herbal Tea|Чабрец, травяная смесь|400 ml|50000
-tea|11|Darjeeling Tea|Индийский чёрный чай|400 ml|60000
-tea|12|Oolong Tea|Улун|400 ml|60000
-tea|13|Hibiscus Tea|Каркаде|400 ml|50000
-tea|14|Rosehip Tea|Шиповник|400 ml|50000
-tea|15|Forest Berry Tea|Лесные ягоды, фруктовая смесь|400 ml|60000
-tea|16|Classic Black Tea|Чёрный чай, горячая вода|250 ml|35000
+tea|7|Berry Tea|Ягодная смесь, фруктовая основа|400 ml|60000
+tea|8|Masala Chai|Чёрный чай, молоко, кардамон, корица, имбирь|250 ml|55000
+tea|9|Thyme Herbal Tea|Чабрец, травяная смесь|400 ml|50000
+tea|10|Darjeeling Tea|Индийский чёрный чай|400 ml|60000
+tea|11|Oolong Tea|Улун|400 ml|60000
+tea|12|Hibiscus Tea|Каркаде|400 ml|50000
+tea|13|Rosehip Tea|Шиповник|400 ml|50000
+tea|14|Forest Berry Tea|Лесные ягоды, фруктовая смесь|400 ml|60000
+tea|15|Classic Black Tea|Чёрный чай, горячая вода|250 ml|35000
 cold-drinks|1|Fresh Orange Juice|Свежие апельсины|250 ml|65000
 cold-drinks|2|Fresh Apple Juice|Свежие яблоки|250 ml|55000
 cold-drinks|3|Classic Lemonade|Лимон, вода, сахар, лёд|300 ml|55000
@@ -159,24 +155,22 @@ cold-drinks|12|Pineapple Juice|Ананас|250 ml|65000
 cold-drinks|13|Peach Iced Tea|Чай, персик, лимон, лёд|300 ml|50000
 cold-drinks|14|Cucumber Mint Lemonade|Огурец, мята, лимон, вода|300 ml|65000
 cold-drinks|15|Blueberry Smoothie|Черника, йогурт, молоко|300 ml|75000
-cold-drinks|16|Still Water 0.5 L|Питьевая негазированная вода|500 ml|10000
-cold-drinks|17|Still Water 1.0 L|Питьевая негазированная вода|1000 ml|15000
-cold-drinks|18|Still Water 1.5 L|Питьевая негазированная вода|1500 ml|20000
+cold-drinks|16|Still Water 1.0 L|Питьевая негазированная вода|1000 ml|15000
+cold-drinks|17|Still Water 1.5 L|Питьевая негазированная вода|1500 ml|20000
 signature-drinks|1|Western Sunset|Апельсиновый сок, манго, гренадин, лёд|300 ml|75000
 signature-drinks|2|Golden Hour|Персик, цитрус, мёд, содовая|300 ml|75000
 signature-drinks|3|Smoky Apple|Яблочный сок, корица, лимон, карамельный сироп|300 ml|70000
 signature-drinks|4|Velvet Berry|Ягодное пюре, лимон, ваниль, лёд|300 ml|75000
 signature-drinks|5|Desert Bloom|Манго, маракуйя, цитрус, мята|300 ml|80000
-signature-drinks|6|Wild Citrus|Апельсин, грейпфрут, лимон, розмарин|300 ml|70000
-signature-drinks|7|Caramel Cloud|Молоко, карамель, ваниль, сливочная пена|300 ml|75000
-signature-drinks|8|Midnight Vanilla|Ваниль, черника, лимон, лёд|300 ml|75000
-signature-drinks|9|Ruby Passion|Маракуйя, клубника, лимон, лёд|300 ml|80000
-signature-drinks|10|Forest Breeze|Ягодное пюре, мята, лимон, содовая|300 ml|70000
-signature-drinks|11|Amber Peach|Персик, апельсин, мёд, лёд|300 ml|75000
-signature-drinks|12|Crimson Orchard|Яблоко, клюква, гранат, лимон|300 ml|80000
-signature-drinks|13|Golden Mango|Манго, ананас, лайм|300 ml|75000
-signature-drinks|14|Cinnamon Ember|Яблоко, корица, ваниль, лимон|300 ml|75000
-signature-drinks|15|Blueberry Velvet|Черника, сливки, ваниль, лёд|300 ml|80000
+signature-drinks|6|Caramel Cloud|Молоко, карамель, ваниль, сливочная пена|300 ml|75000
+signature-drinks|7|Midnight Vanilla|Ваниль, черника, лимон, лёд|300 ml|75000
+signature-drinks|8|Ruby Passion|Маракуйя, клубника, лимон, лёд|300 ml|80000
+signature-drinks|9|Forest Breeze|Ягодное пюре, мята, лимон, содовая|300 ml|70000
+signature-drinks|10|Amber Peach|Персик, апельсин, мёд, лёд|300 ml|75000
+signature-drinks|11|Crimson Orchard|Яблоко, клюква, гранат, лимон|300 ml|80000
+signature-drinks|12|Golden Mango|Манго, ананас, лайм|300 ml|75000
+signature-drinks|13|Cinnamon Ember|Яблоко, корица, ваниль, лимон|300 ml|75000
+signature-drinks|14|Blueberry Velvet|Черника, сливки, ваниль, лёд|300 ml|80000
 soups|1|Classic French Onion Soup|Лук, говяжий бульон, багет, сыр||75000
 soups|2|Cream of Mushroom Soup|Шампиньоны, сливки, лук, бульон||65000
 soups|3|Tomato Basil Soup|Томаты, базилик, чеснок, овощной бульон||60000

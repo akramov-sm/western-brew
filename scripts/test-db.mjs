@@ -37,10 +37,10 @@ const check = async (name, run) => {
 const later = (hours) => new Date(Date.now() + hours * 3_600_000).toISOString();
 const itemId = (slug) => one("select id from public.menu_items where slug = $1", [slug]);
 
-await check("seed: 194 позиции, 12 категорий, одна цена на позицию", async () => {
-  assert.equal(await one("select count(*)::int from public.menu_items"), 194);
+await check("seed: 188 позиций, 12 категорий, одна цена на позицию", async () => {
+  assert.equal(await one("select count(*)::int from public.menu_items"), 188);
   assert.equal(await one("select count(*)::int from public.menu_categories"), 12);
-  assert.equal(await one("select count(*)::int from public.menu_item_prices"), 194);
+  assert.equal(await one("select count(*)::int from public.menu_item_prices"), 188);
 });
 
 await check("RLS включён на всех таблицах", async () => {
@@ -49,7 +49,7 @@ await check("RLS включён на всех таблицах", async () => {
 
 await check("гость читает меню, но не пишет и не видит заказы", async () => {
   await as(null);
-  assert.equal(await one("select count(*)::int from public.menu_items"), 194);
+  assert.equal(await one("select count(*)::int from public.menu_items"), 188);
   await fails(db.query("update public.menu_item_prices set price_uzs = 1"), "permission denied");
   await fails(db.query("select * from public.orders"), "permission denied");
   await fails(db.query("select public.create_order('pickup', '[]', 'a', '1', gen_random_uuid())"), "permission denied");

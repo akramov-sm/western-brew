@@ -74,5 +74,5 @@ export const getAllMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
 
 // Отбор витрины независим от каталога, старых корзин и данных админки.
 export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> =>
-  (await getAllMenu(locale)).filter(({ slug }) => !isHiddenPublicMenuItem(slug)),
+  (await getAllMenu(locale)).filter(({ slug, image }) => image !== null && !isHiddenPublicMenuItem(slug)),
 );
