@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { favoritesLabel } from "@/features/menu/favorites";
 import type { Locale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -96,15 +97,21 @@ export function AccountView({ locale }: { locale: Locale }) {
   const roles = useRoles(session?.user.id);
   if (!isShopEnabled) return <p>{t.unavailable}</p>;
   if (session === undefined) return <p>{t.loading}</p>;
-  if (!session) return <AuthForm locale={locale} />;
+  if (!session) return (
+    <div className="max-w-lg space-y-4 border border-walnut/20 bg-ivory p-5 sm:p-7">
+      <AuthForm locale={locale} />
+      <Link href={`/${locale}/menu?saved=1`} className="inline-flex min-h-11 items-center font-bold underline">{favoritesLabel[locale]}</Link>
+    </div>
+  );
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 [&>div]:border-b [&>div]:border-walnut/20 [&>div]:pb-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="font-semibold">{session.user.email}</p>
         {roles && roles.some((role) => role !== "customer") && (
           <Link href={`/${locale}/admin`} className="min-h-11 font-bold underline">Админ-панель</Link>
         )}
+        <Link href={`/${locale}/menu?saved=1`} className="inline-flex min-h-11 items-center font-bold underline">{favoritesLabel[locale]}</Link>
         <button type="button" onClick={() => getSupabase().auth.signOut()} className={buttonClass}>{t.signOut}</button>
       </div>
       <Orders key={session.user.id} locale={locale} userId={session.user.id} />

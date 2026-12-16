@@ -87,7 +87,7 @@ function Checkout({ locale, lines, items }: Props & { lines: CartLine[] }) {
   const time = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tashkent" });
 
   return (
-    <form onSubmit={submit} className="max-w-md space-y-4">
+    <form onSubmit={submit} className="space-y-4 border border-walnut/20 bg-ivory p-5 sm:p-7">
       <h2 className="text-2xl font-bold">{t.checkout}</h2>
       <fieldset className="flex gap-6">
         {(["pickup", "delivery"] as const).map((value) => (
@@ -154,7 +154,7 @@ export function CartView({ locale, items }: Props) {
     <div className="grid gap-12 lg:grid-cols-2">
       <div>
         {lines.length === 0 ? (
-          <p className="text-lg">
+          <p className="border border-walnut/20 bg-cream p-5 text-lg">
             {t.empty} <Link href={`/${locale}/menu`} className="font-bold underline">{getDictionary(locale).hero.viewMenu}</Link>
           </p>
         ) : (

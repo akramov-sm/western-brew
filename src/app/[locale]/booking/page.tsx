@@ -19,6 +19,9 @@ export default async function BookingPage({ params }: PageProps<"/[locale]/booki
     <>
       <PageHero title={getDictionary(locale).reserve.title} />
       <Section>
+        <p className="mb-7 text-sm text-muted">
+          {{ ru: "Фотографии зон — концептуальные визуализации.", uz: "Zonalar suratlari konseptual tasvirlardir.", en: "Dining spaces are shown in concept imagery." }[locale]}
+        </p>
         <BookingView locale={locale} />
       </Section>
     </>
