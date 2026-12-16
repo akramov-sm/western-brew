@@ -7,10 +7,13 @@ const names = {
   private: { ru: "VIP-комната", uz: "VIP xona", en: "Private dining" },
   terrace: { ru: "Летняя терраса", uz: "Yozgi ayvon", en: "Summer terrace" },
   kitchen: { ru: "Открытая кухня", uz: "Ochiq oshxona", en: "Open kitchen" },
+  "table-setting": { ru: "Детали сервировки", uz: "Dasturxon tafsilotlari", en: "Table setting" },
+  "interior-detail": { ru: "Детали интерьера", uz: "Interyer tafsilotlari", en: "Interior details" },
+  evening: { ru: "Вечер в ресторане", uz: "Restoranda oqshom", en: "Evening dining room" },
   entrance: { ru: "Вход в ресторан", uz: "Restoranga kirish", en: "Restaurant entrance" },
 };
 
-export const spaceIds = ["dining-hall", "window", "bar", "private", "terrace", "kitchen", "entrance"] as const;
+export const spaceIds = ["dining-hall", "window", "bar", "private", "terrace", "kitchen", "entrance", "evening", "table-setting", "interior-detail"] as const;
 type SpaceId = (typeof spaceIds)[number];
 
 export function experiencePhoto(id: SpaceId, locale: Locale) {
