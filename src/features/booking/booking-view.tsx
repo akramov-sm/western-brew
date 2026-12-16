@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { AuthForm } from "@/features/account/auth-form";
 import { buttonClass, inputClass } from "@/features/account/fields";
-import { experiencePhoto } from "@/features/experience/spaces";
 import { useSession } from "@/features/account/use-session";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -16,8 +14,10 @@ import { useSubmit } from "./use-submit";
 
 type Table = { id: string; number: number; is_window: boolean; min_guests: number; capacity: number; map_x: number; map_y: number };
 type Zone = { code: string; name: Record<Locale, string>; restaurant_tables: Table[] };
-const zonePhotos: Record<string, Parameters<typeof experiencePhoto>[0]> = {
-  main_hall: "dining-hall", bar: "bar", vip: "private", terrace: "terrace",
+const floorLabels = {
+  ru: { available: "Свободен", selected: "Выбран", unavailable: "Недоступен" },
+  uz: { available: "Bo‘sh", selected: "Tanlangan", unavailable: "Mavjud emas" },
+  en: { available: "Available", selected: "Selected", unavailable: "Unavailable" },
 };
 
 type Plan = { zones: Zone[]; demo: boolean; minutes: number };
@@ -94,7 +94,7 @@ export function BookingView({ locale }: { locale: Locale }) {
   return (
     <div className="grid gap-12 lg:grid-cols-[3fr_2fr]">
       <div>
-        {plan.demo && <p className="mb-6 rounded border border-brass bg-cream p-4 font-semibold">{t.demo}</p>}
+        {plan.demo && <p className="mb-6 border border-black bg-neutral-100 p-4 font-semibold text-black">{t.demo}</p>}
         <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
           <label className="font-semibold">
             {t.when}
@@ -106,18 +106,16 @@ export function BookingView({ locale }: { locale: Locale }) {
           </label>
         </div>
         <p className="mt-3 text-sm text-muted">{t.hint}</p>
-        {plan.zones.map((zone) => {
-          const photoId = zonePhotos[zone.code];
-          const photo = photoId ? experiencePhoto(photoId, locale) : null;
-          return (
-            <fieldset key={zone.code} className="mt-6 min-w-0 border border-walnut/20 bg-ivory p-3 sm:p-4">
-              <legend className="px-2 font-bold">{zone.name[locale]}</legend>
-              {photo && (
-                <div className="relative mb-4 aspect-[2.6/1] overflow-hidden">
-                  <Image src={photo.src} alt="" fill sizes="(max-width: 1023px) 92vw, 640px" className="object-cover" />
-                </div>
-              )}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="mt-6 space-y-5 text-black">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label={t.table}>
+            <li className="flex items-center gap-2"><span aria-hidden="true" className="size-4 border border-black bg-white" />{floorLabels[locale].available}</li>
+            <li className="flex items-center gap-2"><span aria-hidden="true" className="size-4 border border-black bg-black" />{floorLabels[locale].selected}</li>
+            <li className="flex items-center gap-2"><span aria-hidden="true" className="size-4 border border-dashed border-neutral-700 bg-neutral-200" />{floorLabels[locale].unavailable}</li>
+          </ul>
+          {plan.zones.map((zone) => (
+            <fieldset key={zone.code} className="min-w-0 border border-black bg-white p-3 sm:p-5">
+              <legend className="px-2 font-extrabold">{zone.name[locale]}</legend>
+              <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 sm:gap-3">
                 {zone.restaurant_tables.map((table) => (
                   <button
                     key={table.id}
@@ -126,16 +124,17 @@ export function BookingView({ locale }: { locale: Locale }) {
                     aria-pressed={selected?.id === table.id}
                     onClick={() => setTableId(selected?.id === table.id ? undefined : table.id)}
                     style={{ gridColumn: table.map_x + 1, gridRow: table.map_y + 1 }}
-                    className="min-h-16 rounded-lg border border-walnut/40 p-2 text-sm aria-pressed:bg-espresso aria-pressed:text-cream disabled:border-dashed disabled:opacity-35"
+                    className="min-h-20 border border-black bg-white px-1 py-2 text-xs text-black aria-pressed:bg-black aria-pressed:text-white enabled:hover:outline-2 disabled:border-dashed disabled:border-neutral-700 disabled:bg-neutral-200 disabled:text-neutral-700 sm:text-sm"
                   >
-                    <span className="block font-bold">№ {table.number}{table.is_window && ` · ${t.window}`}</span>
-                    {busyIds.includes(table.id) ? t.busy : `${table.min_guests}–${table.capacity}`}
+                    <span className="block font-extrabold">№ {table.number}</span>
+                    {table.is_window && <span className="block">{t.window}</span>}
+                    <span className="block">{busyIds.includes(table.id) ? t.busy : `${table.min_guests}–${table.capacity}`}</span>
                   </button>
                 ))}
               </div>
             </fieldset>
-          );
-        })}
+          ))}
+        </div>
       </div>
       <div className="self-start space-y-4 border border-walnut/20 bg-ivory p-5 sm:p-7">
         <p className="font-bold">{selected ? `${t.table} № ${selected.number}` : t.auto}</p>

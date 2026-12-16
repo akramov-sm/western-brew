@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { buttonClass, inputClass } from "@/features/account/fields";
 import { AddToCart } from "@/features/cart/add-to-cart";
 import type { Locale } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
+import { formatMenuPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 import conceptPhotos from "../../../data/menu/concept-photos.json";
 import type { Suggestion, Turn } from "./gemini";
@@ -86,7 +86,7 @@ export function Chat({ locale, compact = false }: { locale: Locale; compact?: bo
                     {photo && <Image src={photo} alt={item.name} width={288} height={216}
                       sizes="(max-width: 480px) 65vw, 240px" className="mb-3 aspect-[4/3] w-full object-cover" />}
                     <Link href={`/${locale}/menu/${item.slug}`} className="inline-flex min-h-11 items-center text-sm font-bold underline">
-                      {item.name} · {formatPrice(item.priceUzs, locale)}
+                      {item.name} · {formatMenuPrice(item.priceUzs, locale, item.slug)}
                     </Link>
                     {item.isPreOrder && (
                       <Link href={`/${locale}/pre-order`} className="flex min-h-11 items-center text-sm font-bold underline">

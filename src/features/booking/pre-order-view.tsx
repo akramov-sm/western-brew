@@ -6,18 +6,19 @@ import { AuthForm } from "@/features/account/auth-form";
 import { buttonClass, inputClass } from "@/features/account/fields";
 import { useSession } from "@/features/account/use-session";
 import type { Locale } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
+import { formatPrice, isSoldByKilogram } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isShopEnabled } from "@/lib/supabase";
 import { toIso, toLocalInput } from "@/lib/time";
 import { ContactFields } from "./contact-fields";
 import { useSubmit } from "./use-submit";
 
-type Props = { locale: Locale; itemId: string; priceUzs: number };
+type Props = { locale: Locale; itemId: string; itemSlug: string; priceUzs: number };
 
-export function PreOrderView({ locale, itemId, priceUzs }: Props) {
+export function PreOrderView({ locale, itemId, itemSlug, priceUzs }: Props) {
   const t = getDictionary(locale).booking;
   const shop = getDictionary(locale).shop;
+  const weightLabel = { ru: "Вес (целые кг)", uz: "Vazn (butun kg)", en: "Weight (whole kg)" }[locale];
   const session = useSession();
   const [portions, setPortions] = useState(1);
   // Подсказка для поля; само правило 6 часов проверяет база.
@@ -55,7 +56,7 @@ export function PreOrderView({ locale, itemId, priceUzs }: Props) {
         <input name="when" type="datetime-local" min={earliest} required className={inputClass} />
       </label>
       <label className="block font-semibold">
-        {t.portions}
+        {isSoldByKilogram(itemSlug) ? weightLabel : t.portions}
         <input type="number" min={1} max={20} value={portions} onChange={(event) => setPortions(Number(event.target.value))} required className={inputClass} />
       </label>
       <p className="text-xl font-extrabold tabular-nums">{shop.total}: {formatPrice(priceUzs * portions, locale)}</p>

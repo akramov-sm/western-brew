@@ -85,12 +85,12 @@ h3 {
   z-index: 41;
   inset: auto var(--concierge-edge) var(--concierge-bottom) auto;
   display: inline-flex;
-  min-height: 3.25rem;
+  width: 3rem;
+  min-height: 3rem;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.75rem 1.125rem;
+  justify-content: center;
   border: 1px solid var(--color-brass);
-  border-radius: 100vmax;
+  border-radius: 50%;
   background: color-mix(in srgb, var(--color-espresso) 94%, transparent);
   color: var(--color-cream);
   box-shadow: 0 6px 28px #211a1640;
@@ -111,7 +111,7 @@ h3 {
 .concierge-dialog {
   position: fixed;
   inset: auto var(--concierge-edge) var(--concierge-bottom) auto;
-  width: min(28rem, calc(100vw - 2 * var(--concierge-edge)));
+  width: min(25rem, calc(100vw - 2 * var(--concierge-edge)));
   max-width: none;
   max-height: none;
   margin: 0;
@@ -127,7 +127,7 @@ h3 {
 .concierge-panel {
   display: flex;
   flex-direction: column;
-  height: min(38rem, calc(100dvh - 2 * var(--concierge-bottom)));
+  height: min(34rem, calc(100dvh - 2 * var(--concierge-bottom)));
   overflow: hidden;
   border: 1px solid var(--color-brass);
   border-radius: 1.25rem;
@@ -166,7 +166,7 @@ h3 {
   }
 
   .concierge-panel {
-    height: min(42rem, 100dvh);
+    height: min(36rem, 100dvh);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     border-radius: 1rem 1rem 0 0;
   }
@@ -183,8 +183,8 @@ h3 {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: clamp(36rem, 92svh, 67rem);
-  align-items: flex-end;
+  min-height: max(38rem, 93svh);
+  align-items: center;
   overflow: hidden;
   background: var(--color-espresso);
   color: var(--color-ivory);
@@ -200,35 +200,30 @@ h3 {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(180deg, #211a1670, transparent 30%, #211a1630 47%, #211a16ed),
-    linear-gradient(90deg, #211a16c9, transparent 82%);
+  background: linear-gradient(0deg, #211a16f0, #211a1670 55%, #211a16b8),
+    radial-gradient(ellipse at center, #211a1620, #211a1680);
   content: "";
 }
 
 .experience-hero-content {
-  padding-block: 9rem clamp(2.75rem, 8vh, 6.5rem);
+  padding-block: clamp(6rem, 12vh, 9rem) clamp(3rem, 8vh, 5rem);
+  text-align: center;
   animation: concierge-enter 500ms ease-out both;
 }
 
 .experience-kicker {
-  margin-bottom: 1rem;
-  color: var(--color-cream);
+  margin-bottom: clamp(1.5rem, 4vh, 3.5rem);
+  color: #f0c78b;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
-.experience-hero h1 {
-  max-width: 13ch;
-  font-size: clamp(2.75rem, 7.7vw, 7.5rem);
-  font-weight: 800;
-  line-height: 0.99;
-  letter-spacing: -0.065em;
-}
 
 .experience-hero-lead {
   max-width: 42ch;
+  margin-inline: auto;
   margin-top: 1.25rem;
   color: var(--color-cream);
   font-size: clamp(0.95rem, 1.5vw, 1.125rem);
@@ -294,4 +289,53 @@ h3 {
   inset: 0;
   background: linear-gradient(90deg, #211a16ee, #211a16a0 58%, #211a1640);
   content: "";
+}
+
+.experience-wordmark {
+  margin-bottom: 0.7rem;
+  color: #e2b775;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.05rem, 6.1vw, 6.15rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+.experience-hero h1,
+.contact-title {
+  margin-inline: auto;
+  max-width: 25ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.35rem, 6vw, 6.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.experience-hero h1 em {
+  display: block;
+  margin-top: 0.08em;
+  color: #f0c78b;
+}
+
+
+.experience-actions > a {
+  border-radius: 0;
+}
+
+.contact-label {
+  color: var(--color-cream);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  margin-top: 0.4rem;
+  color: var(--color-ivory);
+  font: 1.35rem / 1.3 Georgia, "Times New Roman", serif;
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AddToCart } from "@/features/cart/add-to-cart";
 import type { Locale } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
+import { formatMenuPrice } from "@/i18n/format";
 import { DishPhoto } from "./dish-photo";
 import { FavoriteButton } from "./favorites";
 import type { MenuItem } from "./types";
@@ -18,7 +18,7 @@ export function DishCard({ item, locale, preOrderLabel }: Props) {
           <h3 className="text-lg font-extrabold leading-snug group-hover:underline group-hover:decoration-brass">{item.name}</h3>
           {item.ingredients && <p className="mt-2 line-clamp-2 text-sm text-muted">{item.ingredients}</p>}
           <p className="mt-auto flex flex-wrap items-baseline justify-between gap-2 pt-4 tabular-nums">
-            <span className="font-extrabold">{formatPrice(item.priceUzs, locale)}</span>
+            <span className="font-extrabold">{formatMenuPrice(item.priceUzs, locale, item.slug)}</span>
             {item.size && <span className="text-sm text-muted">{item.size}</span>}
           </p>
         </div>

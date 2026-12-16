@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/section";
 import { PreOrderView } from "@/features/booking/pre-order-view";
 import { getMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
+import { formatMenuPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/pre-order">): Promise<Metadata> {
@@ -35,7 +36,10 @@ export default async function PreOrderPage({ params }: PageProps<"/[locale]/pre-
             </figcaption>
           </figure>
           <div className="border border-walnut/20 bg-ivory p-5 sm:p-7">
-            <PreOrderView locale={locale} itemId={item.id} priceUzs={item.priceUzs} />
+            <p className="mb-5 border-b border-walnut/20 pb-4 text-xl font-extrabold tabular-nums">
+              {formatMenuPrice(item.priceUzs, locale, item.slug)}
+            </p>
+            <PreOrderView locale={locale} itemId={item.id} itemSlug={item.slug} priceUzs={item.priceUzs} />
           </div>
         </div>
       </Section>

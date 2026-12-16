@@ -17,7 +17,7 @@ export const uz: Dictionary = {
   },
   hero: {
     title: "Olov, sara goʻsht va xushboʻy qahva",
-    lead: "Toshkentdagi steykxaus va qahvaxona. Gril taomlari, shoshilmas kechki ovqatlar va har bir detalga eʼtibor.",
+    lead: "Tashkent City’dagi steykxaus va qahvaxona.",
     viewMenu: "Menyuni koʻrish",
     reserve: "Stol band qilish",
   },
@@ -153,8 +153,8 @@ export const uz: Dictionary = {
     categories: { food: "Taom", service: "Xizmat", delivery: "Yetkazib berish", booking: "Bron", other: "Boshqa" },
   },
   assistant: {
-    nav: "Yordamchi",
-    title: "Menyu yordamchisi",
+    nav: "AI-menejer",
+    title: "AI-menejer",
     lead: "Taomlar, tarkibi va narxlari haqida so‘rang.",
     question: "Savolingiz",
     send: "Yuborish",

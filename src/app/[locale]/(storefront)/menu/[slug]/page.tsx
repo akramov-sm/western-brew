@@ -9,7 +9,7 @@ import { DishPhoto } from "@/features/menu/dish-photo";
 import { FavoriteButton } from "@/features/menu/favorites";
 import { getCategories, getMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
+import { formatMenuPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 type Props = PageProps<"/[locale]/menu/[slug]">;
@@ -54,7 +54,7 @@ export default async function DishPage({ params }: Props) {
                 <h1 className="text-[clamp(2rem,4.2vw,4rem)] font-extrabold leading-tight tracking-tight wrap-anywhere">{item.name}</h1>
                 <FavoriteButton slug={item.slug} name={item.name} locale={locale} />
               </div>
-              <p className="mt-4 text-3xl font-extrabold tabular-nums text-brass">{formatPrice(item.priceUzs, locale)}</p>
+              <p className="mt-4 text-3xl font-extrabold tabular-nums text-brass">{formatMenuPrice(item.priceUzs, locale, item.slug)}</p>
               <h2 className="mt-8 font-bold">{t.dish.ingredients}</h2>
               <p className="mt-2 max-w-prose text-cream/85">{item.ingredients}</p>
               <dl className="mt-8 border-t border-cream/20">

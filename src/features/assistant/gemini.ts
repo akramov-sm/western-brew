@@ -1,5 +1,7 @@
 import { getCategories, getMenu } from "@/features/menu/menu-source";
 import type { Locale } from "@/i18n/config";
+import { isSoldByKilogram } from "@/i18n/format";
+import { restaurantLocation } from "@/lib/restaurant";
 
 // Только серверный код: ключ AI_API_KEY не попадает в браузер.
 // Инструменты только читают данные. Заказ и бронь гость подтверждает сам на сайте.
@@ -32,11 +34,13 @@ const languages: Record<Locale, string> = { ru: "русский", uz: "o‘zbek"
 export async function askAssistant(locale: Locale, turns: Turn[], key: string, model: string) {
   const [menu, categories] = await Promise.all([getMenu(locale), getCategories(locale)]);
   const system = [
-    "Ты помощник гостя ресторана WESTERN BREW в Ташкенте. Помогаешь только с меню, бронью, предзаказом и заказом.",
+    "Ты помощник гостя ресторана WESTERN BREW в Ташкенте. Помогаешь с меню, бронью, предзаказом, заказом и информацией о посещении.",
     `Отвечай коротко, простым текстом без разметки. Язык по умолчанию: ${languages[locale]}; отвечай на языке гостя.`,
     "Блюда, состав и цены бери только из search_menu. Ничего не придумывай.",
     "Названия блюд пиши точно как в поле name, без перевода: по ним сайт показывает гостю карточки.",
-    "Аллергены, калории, адрес, телефон и часы работы не подтверждены: так и говори, при аллергии советуй уточнить у персонала.",
+    `Адрес: ${restaurantLocation.address}; ориентир: ${restaurantLocation.landmark}; часы: ежедневно ${restaurantLocation.hours}. Точный номер дома и телефон ресторана не указаны.`,
+    "Аллергены и калории не подтверждены; при аллергии советуй уточнить состав у персонала.",
+    "Всегда называй единицу цены для бараньей шеи: цена в UZS за килограмм. В форме предзаказа указывают вес целыми килограммами.",
     "Ты не оформляешь и не отменяешь заказы и брони и не меняешь цены. Для брони есть страница «Бронирование», для бараньей шеи — «Предзаказ» (минимум за 6 часов).",
     `Коды категорий: ${categories.map((c) => `${c.slug} (${c.name})`).join(", ")}.`,
   ].join("\n");
@@ -58,7 +62,9 @@ export async function askAssistant(locale: Locale, turns: Turn[], key: string, m
       });
       return {
         total: found.length,
-        items: found.slice(0, 20).map(({ slug, name, ingredients, priceUzs, size }) => ({ slug, name, ingredients, priceUzs, size })),
+        items: found.slice(0, 20).map(({ slug, name, ingredients, priceUzs, size }) => ({
+          slug, name, ingredients, priceUzs, size, priceUnit: isSoldByKilogram(slug) ? "kg" : "item",
+        })),
       };
     }
     return { error: "unknown_function" };

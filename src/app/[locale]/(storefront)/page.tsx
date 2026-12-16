@@ -3,30 +3,34 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { containerClass, Section } from "@/components/ui/section";
+import { RestaurantContacts } from "@/features/experience/contacts";
 import { HomeStories } from "@/features/experience/home-stories";
 import { getCategories, getMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
+import { formatMenuPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 const editorial = {
   ru: {
     concept: "Концепция стейк-хауса и кофейни",
-    headline: "Вкус открытого огня",
+    headline: "Вкус открытого огня.",
+    accent: "Тепло Запада.",
     visualization: "Концептуальная визуализация",
     signatureTitle: "Фирменное блюдо к вашему столу",
     signatureAlt: "Запечённая баранья шея с цельным картофелем на керамической тарелке",
   },
   uz: {
     concept: "Steykxaus va qahvaxona konsepsiyasi",
-    headline: "Ochiq olov ta’mi",
+    headline: "Ochiq olov ta’mi.",
+    accent: "G‘arbning iliqligi.",
     visualization: "Konseptual tasvir",
     signatureTitle: "Dasturxoningiz uchun maxsus taom",
     signatureAlt: "Sopol likopchada butun kartoshka bilan pishirilgan qo‘y bo‘yni",
   },
   en: {
     concept: "A steakhouse & coffee house concept",
-    headline: "The taste of open fire",
+    headline: "The taste of open fire.",
+    accent: "The warmth of the West.",
     visualization: "Concept imagery",
     signatureTitle: "A Signature Dish, Prepared Just for You",
     signatureAlt: "Roasted lamb neck with whole potatoes on a ceramic plate",
@@ -48,10 +52,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="experience-hero">
         <Image src="/images/experience/dining-hall.webp" alt="" fill sizes="100vw" preload className="experience-hero-photo" />
         <div className={`${containerClass} experience-hero-content`}>
+          <p className="experience-wordmark" aria-hidden="true">Western Brew</p>
           <p className="experience-kicker">{copy.concept}</p>
-          <h1>{copy.headline}</h1>
+          <h1>{copy.headline} <em>{copy.accent}</em></h1>
           <p className="experience-hero-lead">{t.hero.lead}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="experience-actions mt-7 flex flex-wrap justify-center gap-3">
             <ButtonLink href={`/${locale}/menu`}>{t.hero.viewMenu}</ButtonLink>
             <ButtonLink href={`/${locale}/booking`} variant="outline">{t.hero.reserve}</ButtonLink>
           </div>
@@ -80,7 +85,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <p className="font-semibold text-cream">{t.signature.badge}</p>
               <h2 className={`${heading} mt-3`}>{copy.signatureTitle}</h2>
               <p className="mt-5 text-lg text-cream/85">{t.signature.text}</p>
-              <p className="mt-6 text-2xl font-extrabold tabular-nums">{formatPrice(signature.priceUzs, locale)}</p>
+              <p className="mt-6 text-2xl font-extrabold tabular-nums">{formatMenuPrice(signature.priceUzs, locale, signature.slug)}</p>
               <ButtonLink href={`/${locale}/pre-order`} className="mr-3 mt-6">
                 {t.booking.preOrderButton}
               </ButtonLink>
@@ -94,11 +99,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <HomeStories locale={locale} categories={categories} />
 
-      <Section id="contacts" tone="cream">
-        <h2 className={heading}>{t.contacts.title}</h2>
-        <p className="mt-4 text-lg font-semibold">{t.contacts.city}</p>
-        <p className="mt-2 max-w-prose text-muted">{t.contacts.pending}</p>
-      </Section>
+      <RestaurantContacts locale={locale} />
     </>
   );
 }

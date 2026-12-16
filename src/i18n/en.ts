@@ -17,7 +17,7 @@ export const en: Dictionary = {
   },
   hero: {
     title: "Fire, fine cuts and good coffee",
-    lead: "A steakhouse and coffee house in Tashkent. Food from the grill, long dinners and care in every detail.",
+    lead: "A steakhouse and coffee house in Tashkent City.",
     viewMenu: "View Menu",
     reserve: "Reserve a Table",
   },
@@ -153,8 +153,8 @@ export const en: Dictionary = {
     categories: { food: "Food", service: "Service", delivery: "Delivery", booking: "Booking", other: "Other" },
   },
   assistant: {
-    nav: "Assistant",
-    title: "Menu assistant",
+    nav: "AI Manager",
+    title: "AI Manager",
     lead: "Ask about dishes, ingredients and prices.",
     question: "Your question",
     send: "Send",
