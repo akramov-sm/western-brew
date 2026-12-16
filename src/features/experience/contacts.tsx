@@ -27,7 +27,7 @@ export function RestaurantContacts({ locale, standalone = false }: { locale: Loc
             {t.map} <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <iframe src={location.mapWidget} title={t.mapTitle} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+        <iframe src={location.mapWidget} title={t.mapTitle} loading={standalone ? "eager" : "lazy"} referrerPolicy="strict-origin-when-cross-origin"
           className="min-h-80 w-full border-0 bg-cream md:min-h-96" />
       </div>
     </Section>

@@ -8,7 +8,7 @@
 Next.js 16 (App Router), React 19, TypeScript `~6.0` (не 7: линтер не поддерживает), Tailwind CSS 4, GSAP 3, Supabase/PostgreSQL, Telegram Mini Apps, Recharts 3, Vercel, Playwright. Node.js 24 LTS.
 
 ## Дизайн
-- Шрифт только Manrope на всех страницах (`next/font`, подмножества `latin`, `latin-ext`, `cyrillic`).
+- Интерфейс и навигация используют Manrope (`next/font`, подмножества `latin`, `latin-ext`, `cyrillic`). Первый экран и контакты используют Georgia для акцентной типографики, как указано в `DESIGN_SYSTEM.md`.
 - Цвета, отступы, радиусы, размеры — только из токенов `DESIGN_SYSTEM.md`.
 - Стиль: Premium Western, Modern Steakhouse, editorial, без ковбойских клише. Ясная визуальная иерархия, mobile-first.
 - Компоненты переиспользуются; перед созданием нового проверь существующие.
