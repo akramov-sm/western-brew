@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { containerClass, Section } from "@/components/ui/section";
@@ -8,33 +8,53 @@ import { isLocale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 
+const editorial = {
+  ru: {
+    concept: "Концепция стейк-хауса и кофейни",
+    headline: "Вкус открытого огня",
+    visualization: "Концептуальная визуализация",
+    signatureTitle: "Фирменное блюдо к вашему столу",
+    signatureAlt: "Запечённая баранья шея с цельным картофелем на керамической тарелке",
+  },
+  uz: {
+    concept: "Steykxaus va qahvaxona konsepsiyasi",
+    headline: "Ochiq olov ta’mi",
+    visualization: "Konseptual tasvir",
+    signatureTitle: "Dasturxoningiz uchun maxsus taom",
+    signatureAlt: "Sopol likopchada butun kartoshka bilan pishirilgan qo‘y bo‘yni",
+  },
+  en: {
+    concept: "A steakhouse & coffee house concept",
+    headline: "The taste of open fire",
+    visualization: "Concept imagery",
+    signatureTitle: "A Signature Dish, Prepared Just for You",
+    signatureAlt: "Roasted lamb neck with whole potatoes on a ceramic plate",
+  },
+};
+
 const heading = "text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  const copy = editorial[locale];
   const menu = await getMenu(locale);
   const signature = menu.find((item) => item.isPreOrder);
 
   return (
     <>
-      <section className="relative isolate flex min-h-svh items-end overflow-hidden bg-espresso text-cream">
-        {/* Временный фон: фотографий ресторана пока нет. */}
-        <Parallax className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_75%_20%,#8a5a34_0%,#493326_35%,#211a16_75%)]" />
-        <div className={`${containerClass} pb-16 pt-32 sm:pb-24`}>
-          <h1 className="max-w-4xl text-[clamp(2.75rem,8vw,6rem)] font-extrabold leading-[1.02] tracking-tight">
-            {t.hero.title}
-          </h1>
-          <div className="mt-8 flex flex-col gap-8 border-t border-brass/60 pt-8 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-md text-lg text-cream/85">{t.hero.lead}</p>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href={`/${locale}/menu`}>{t.hero.viewMenu}</ButtonLink>
-              <ButtonLink href={`/${locale}/booking`} variant="outline">
-                {t.hero.reserve}
-              </ButtonLink>
-            </div>
+      <section className="experience-hero">
+        <Image src="/images/experience/dining-hall.webp" alt="" fill sizes="100vw" preload className="experience-hero-photo" />
+        <div className={`${containerClass} experience-hero-content`}>
+          <p className="experience-kicker">{copy.concept}</p>
+          <h1>{copy.headline}</h1>
+          <p className="experience-hero-lead">{t.hero.lead}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <ButtonLink href={`/${locale}/menu`}>{t.hero.viewMenu}</ButtonLink>
+            <ButtonLink href={`/${locale}/booking`} variant="outline">{t.hero.reserve}</ButtonLink>
           </div>
+          <p className="mt-7 text-xs font-semibold text-cream/85">{copy.visualization}</p>
         </div>
       </section>
 
@@ -46,18 +66,27 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </Section>
 
       {signature && (
-        <Section tone="wood">
-          <Reveal className="max-w-2xl border-l border-brass pl-6 sm:pl-10">
-            <p className="font-semibold text-cream">{t.signature.badge}</p>
-            <h2 className={`${heading} mt-3`}>{t.signature.title}</h2>
-            <p className="mt-5 text-lg text-cream/85">{t.signature.text}</p>
-            <p className="mt-6 text-2xl font-extrabold tabular-nums">{formatPrice(signature.priceUzs, locale)}</p>
-            <ButtonLink href={`/${locale}/pre-order`} className="mr-3 mt-6">
-              {t.booking.preOrderButton}
-            </ButtonLink>
-            <ButtonLink href={`/${locale}/menu/${signature.slug}`} variant="outline" className="mt-6">
-              {t.signature.more}
-            </ButtonLink>
+        <Section tone="dark">
+          <Reveal className="grid items-center gap-9 md:grid-cols-[1.15fr_1fr] lg:gap-16">
+            <figure>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src="/images/experience/signature-lamb-neck.webp" alt={copy.signatureAlt} fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1200px) 52vw, 590px" className="object-cover" />
+              </div>
+              <figcaption className="mt-2 text-xs text-cream/75">{copy.visualization}</figcaption>
+            </figure>
+            <div>
+              <p className="font-semibold text-cream">{t.signature.badge}</p>
+              <h2 className={`${heading} mt-3`}>{copy.signatureTitle}</h2>
+              <p className="mt-5 text-lg text-cream/85">{t.signature.text}</p>
+              <p className="mt-6 text-2xl font-extrabold tabular-nums">{formatPrice(signature.priceUzs, locale)}</p>
+              <ButtonLink href={`/${locale}/pre-order`} className="mr-3 mt-6">
+                {t.booking.preOrderButton}
+              </ButtonLink>
+              <ButtonLink href={`/${locale}/menu/${signature.slug}`} variant="outline" className="mt-6">
+                {t.signature.more}
+              </ButtonLink>
+            </div>
           </Reveal>
         </Section>
       )}

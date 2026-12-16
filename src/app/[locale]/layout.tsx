@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { Concierge } from "@/features/assistant/concierge";
 import { CartButton } from "@/features/cart/cart-button";
 import { TelegramBridge } from "@/features/telegram/telegram-bridge";
 import { isLocale, locales } from "@/i18n/config";
@@ -45,6 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <main id="content">{children}</main>
         <Footer note={t.footer.note} />
         <CartButton locale={locale} />
+        <Concierge locale={locale} />
         <TelegramBridge />
       </body>
     </html>
