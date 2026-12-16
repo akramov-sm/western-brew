@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { containerClass, Section } from "@/components/ui/section";
-import { getMenu } from "@/features/menu/menu-source";
+import { HomeStories } from "@/features/experience/home-stories";
+import { getCategories, getMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -39,7 +40,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const copy = editorial[locale];
-  const menu = await getMenu(locale);
+  const [menu, categories] = await Promise.all([getMenu(locale), getCategories(locale)]);
   const signature = menu.find((item) => item.isPreOrder);
 
   return (
@@ -91,40 +92,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </Section>
       )}
 
-      <Section>
-        <Reveal>
-          <h2 className={heading}>{t.advantages.title}</h2>
-          <ul className="mt-8 grid gap-x-16 md:grid-cols-2">
-            {t.advantages.items.map((item) => (
-              <li key={item.title} className="border-t border-walnut/20 py-6">
-                <h3 className="text-xl font-bold">{item.title}</h3>
-                <p className="mt-2 max-w-prose text-muted">{item.text}</p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Section>
-
-      <Section tone="dark">
-        <Reveal>
-          <h2 className={heading}>{t.atmosphere.title}</h2>
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {t.atmosphere.zones.map((zone) => (
-              <li key={zone} className="rounded border border-cream/25 px-5 py-3 font-semibold">
-                {zone}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Section>
-
-      <Section id="reserve">
-        <h2 className={heading}>{t.reserve.title}</h2>
-        <p className="mt-4 max-w-prose text-lg text-muted">{t.reserve.text}</p>
-        <ButtonLink href={`/${locale}/booking`} className="mt-6">
-          {t.hero.reserve}
-        </ButtonLink>
-      </Section>
+      <HomeStories locale={locale} categories={categories} />
 
       <Section id="contacts" tone="cream">
         <h2 className={heading}>{t.contacts.title}</h2>

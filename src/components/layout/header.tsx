@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { containerClass } from "@/components/ui/section";
 import type { Locale } from "@/i18n/config";
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function Header({ locale, links, labels }: Props) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -46,7 +48,11 @@ export function Header({ locale, links, labels }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const solid = scrolled || open;
+  const solid = scrolled || open || pathname !== `/${locale}`;
+  const primary = links.filter(({ href }) => ["menu", "about", "contacts"].some((part) => href === `/${locale}/${part}`));
+  const booking = links.find(({ href }) => href === `/${locale}/booking`);
+  const cart = links.find(({ href }) => href === `/${locale}/cart`);
+  const account = links.find(({ href }) => href === `/${locale}/account`);
 
   return (
     <header
@@ -57,11 +63,11 @@ export function Header({ locale, links, labels }: Props) {
       <div
         className={`${containerClass} flex items-center justify-between gap-2 transition-[height] duration-300 ${scrolled ? "h-16" : "h-[4.5rem]"}`}
       >
-        <Link href={`/${locale}`} className="flex min-h-11 items-center whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">
+        <Link href={`/${locale}`} className="flex min-h-11 items-center whitespace-nowrap text-[0.85rem] font-extrabold tracking-[0.1em] sm:text-base">
           WESTERN BREW
         </Link>
-        <nav className="hidden items-center gap-8 lg:flex">
-          {links.map((link) => (
+        <nav className="hidden items-center gap-6 lg:flex">
+          {primary.map((link) => (
             <Link key={link.href} href={link.href} className="py-3 text-sm font-semibold hover:text-brass">
               {link.label}
             </Link>
@@ -69,6 +75,25 @@ export function Header({ locale, links, labels }: Props) {
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <LocaleSwitcher current={locale} label={labels.language} />
+          {cart && (
+            <Link href={cart.href} aria-label={cart.label} className="hidden size-11 place-items-center rounded-full hover:text-brass lg:grid">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M4 8h16l-1.5 12h-13L4 8Zm5 1V6a3 3 0 0 1 6 0v3" />
+              </svg>
+            </Link>
+          )}
+          {account && (
+            <Link href={account.href} aria-label={account.label} className="hidden size-11 place-items-center rounded-full hover:text-brass lg:grid">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <circle cx="12" cy="7.5" r="3.5" /><path d="M4.5 20v-1.5a7.5 7.5 0 0 1 15 0V20" />
+              </svg>
+            </Link>
+          )}
+          {booking && (
+            <Link href={booking.href} className="hidden min-h-11 items-center border border-brass px-4 text-sm font-bold transition-colors hover:bg-brass hover:text-espresso lg:inline-flex">
+              {booking.label}
+            </Link>
+          )}
           <button
             type="button"
             className="grid size-11 place-items-center lg:hidden"

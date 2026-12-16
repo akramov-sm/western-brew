@@ -1,11 +1,29 @@
+import Link from "next/link";
 import { containerClass } from "@/components/ui/section";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export function Footer({ note }: { note: string }) {
+export function Footer({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const links = [
+    { href: "menu", label: t.nav.menu },
+    { href: "booking", label: t.nav.reserve },
+    { href: "contacts", label: t.nav.contacts },
+    { href: "assistant", label: t.assistant.nav },
+  ];
+
   return (
-    <footer className="border-t border-brass/40 bg-espresso py-10 text-cream">
-      <div className={`${containerClass} flex flex-col gap-3 sm:flex-row sm:justify-between`}>
-        <p className="font-extrabold">WESTERN BREW</p>
-        <p className="text-sm text-cream/70">{note}</p>
+    <footer className="border-t border-brass/40 bg-espresso pb-24 pt-12 text-cream sm:pt-16">
+      <div className={containerClass}>
+        <div className="flex flex-wrap items-start justify-between gap-6 border-b border-cream/20 pb-8">
+          <Link href={`/${locale}`} className="font-extrabold tracking-[0.13em]">WESTERN BREW</Link>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2">
+            {links.map(({ href, label }) => (
+              <Link key={href} href={`/${locale}/${href}`} className="flex min-h-11 items-center text-sm hover:text-brass">{label}</Link>
+            ))}
+          </nav>
+        </div>
+        <p className="mt-6 text-sm text-cream/75">{t.footer.note}</p>
       </div>
     </footer>
   );

@@ -234,3 +234,64 @@ h3 {
   font-size: clamp(0.95rem, 1.5vw, 1.125rem);
   line-height: 1.65;
 }
+
+.experience-heading {
+  font-size: clamp(2rem, 4.8vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.experience-gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82vw, 24rem);
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  padding: 0.25rem 0.25rem 1.25rem;
+}
+
+.experience-gallery li {
+  scroll-snap-align: start;
+}
+
+.experience-gallery-trigger {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.gallery-dialog {
+  width: min(94vw, 56.25rem);
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  border: 1px solid var(--color-brass);
+  background: var(--color-espresso);
+}
+
+.gallery-dialog::backdrop {
+  background: #211a16d9;
+}
+
+.experience-reserve {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-ivory);
+  background: var(--color-espresso);
+}
+
+.experience-reserve > img {
+  z-index: -2;
+}
+
+.experience-reserve::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #211a16ee, #211a16a0 58%, #211a1640);
+  content: "";
+}

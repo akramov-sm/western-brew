@@ -44,7 +44,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </a>
         <Header locale={locale} links={links} labels={t.nav} />
         <main id="content">{children}</main>
-        <Footer note={t.footer.note} />
+        <Footer locale={locale} />
         <CartButton locale={locale} />
         <Concierge locale={locale} />
         <TelegramBridge />
