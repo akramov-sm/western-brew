@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { buttonClass, inputClass } from "@/features/account/fields";
@@ -7,18 +8,20 @@ import { AddToCart } from "@/features/cart/add-to-cart";
 import type { Locale } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
+import conceptPhotos from "../../../data/menu/concept-photos.json";
 import type { Suggestion, Turn } from "./gemini";
 
 type Message = Turn & { suggestions?: Suggestion[] };
 
 const prompts = {
-  ru: ["Подберите ужин на двоих", "Что заказать на 300 000 сум?", "Расскажите о фирменном блюде", "Подберите кофе и десерт"],
-  uz: ["Ikki kishilik kechki ovqat tanlang", "300 000 soʻmga nima buyurtma bersam bo‘ladi?", "Maxsus taom haqida ayting", "Qahva va desert tanlang"],
-  en: ["Plan dinner for two", "What can I order for 300,000 UZS?", "Tell me about the signature dish", "Pair coffee with a dessert"],
+  ru: ["Подберите ужин на двоих", "Как забронировать столик?", "Что заказать на 300 000 сум?", "Расскажите о фирменном блюде", "Подберите кофе и десерт"],
+  uz: ["Ikki kishilik kechki ovqat tanlang", "Stolni qanday band qilaman?", "300 000 soʻmga nima buyurtma bersam bo‘ladi?", "Maxsus taom haqida ayting", "Qahva va desert tanlang"],
+  en: ["Plan dinner for two", "How do I book a table?", "What can I order for 300,000 UZS?", "Tell me about the signature dish", "Pair coffee with a dessert"],
 };
 
 export function Chat({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
-  const t = getDictionary(locale).assistant;
+  const dictionary = getDictionary(locale);
+  const t = dictionary.assistant;
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -76,18 +79,28 @@ export function Chat({ locale, compact = false }: { locale: Locale; compact?: bo
           {messages.map((message, index) => (
             <li key={index} className={message.role === "user" ? "ml-auto w-fit max-w-[85%] rounded-lg bg-espresso p-4 text-cream" : "max-w-[85%] rounded-lg bg-cream p-4"}>
               <p className="whitespace-pre-wrap wrap-anywhere">{message.text}</p>
-              {message.suggestions?.map((item) => (
-                <div key={item.slug} className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-walnut/20 pt-3">
-                  <Link href={`/${locale}/menu/${item.slug}`} className="font-bold underline">
-                    {item.name} · {formatPrice(item.priceUzs, locale)}
-                  </Link>
-                  {!item.isPreOrder && !item.hasDoneness && <AddToCart slug={item.slug} locale={locale} />}
-                </div>
-              ))}
+              {message.suggestions?.map((item) => {
+                const photo = (conceptPhotos as Record<string, string>)[item.slug];
+                return (
+                  <div key={item.slug} className="mt-3 border border-walnut/20 bg-ivory p-3">
+                    {photo && <Image src={photo} alt={item.name} width={288} height={216}
+                      sizes="(max-width: 480px) 65vw, 240px" className="mb-3 aspect-[4/3] w-full object-cover" />}
+                    <Link href={`/${locale}/menu/${item.slug}`} className="inline-flex min-h-11 items-center text-sm font-bold underline">
+                      {item.name} · {formatPrice(item.priceUzs, locale)}
+                    </Link>
+                    {item.isPreOrder && (
+                      <Link href={`/${locale}/pre-order`} className="flex min-h-11 items-center text-sm font-bold underline">
+                        {dictionary.booking.preOrderButton}
+                      </Link>
+                    )}
+                    {!item.isPreOrder && !item.hasDoneness && <AddToCart slug={item.slug} locale={locale} />}
+                  </div>
+                );
+              })}
             </li>
           ))}
         </ul>
-        {busy && <p className="mt-4 text-muted">{t.thinking}</p>}
+        {busy && <p role="status" className="mt-4 text-muted">{t.thinking}</p>}
         <p role="alert" className="mt-4 font-semibold text-walnut">{error}</p>
       </div>
       <div className={compact ? "concierge-compose" : undefined}>
@@ -101,7 +114,12 @@ export function Chat({ locale, compact = false }: { locale: Locale; compact?: bo
           </label>
           <button type="submit" disabled={busy} className={buttonClass}>{t.send}</button>
         </form>
-        <p className="mt-4 text-sm text-muted">{t.note}</p>
+        {compact && (
+          <Link href={`/${locale}/booking`} className="inline-flex min-h-11 items-center text-sm font-bold underline">
+            {dictionary.nav.reserve}
+          </Link>
+        )}
+        <p className={compact ? "text-xs leading-relaxed text-muted" : "mt-4 text-sm text-muted"}>{t.note}</p>
       </div>
     </div>
   );
