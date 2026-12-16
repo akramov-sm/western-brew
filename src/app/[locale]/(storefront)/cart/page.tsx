@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section } from "@/components/ui/section";
 import { CartView } from "@/features/cart/cart-view";
-import { getMenu } from "@/features/menu/menu-source";
+import { getAllMenu } from "@/features/menu/menu-source";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/cart">):
 export default async function CartPage({ params }: PageProps<"/[locale]/cart">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const items = (await getMenu(locale))
+  const items = (await getAllMenu(locale))
     .filter((item) => !item.isPreOrder)
     .map(({ id, slug, name, priceUzs }) => ({ id, slug, name, priceUzs }));
 

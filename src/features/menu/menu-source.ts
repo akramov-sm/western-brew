@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import conceptPhotos from "../../../data/menu/concept-photos.json";
 import meta from "../../../data/menu/meta.json";
 import { loadDatabaseCatalog } from "./menu-database";
+import { isHiddenPublicMenuItem } from "./public-selection";
 import { slugify } from "./slug";
 import type { Catalog, Category, MenuItem } from "./types";
 
@@ -50,7 +51,7 @@ const getCatalog = cache(async () => (await loadDatabaseCatalog()) ?? loadFileCa
 export const getCategories = async (locale: Locale): Promise<Category[]> =>
   (await getCatalog()).categories.map(({ slug, name }) => ({ slug, name: name[locale] }));
 
-export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
+export const getAllMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
   const { items } = await getCatalog();
 
   return items.map(({ photo, ...item }) => {
@@ -70,3 +71,8 @@ export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> => {
     };
   });
 });
+
+// Отбор витрины независим от каталога, старых корзин и данных админки.
+export const getMenu = cache(async (locale: Locale): Promise<MenuItem[]> =>
+  (await getAllMenu(locale)).filter(({ slug }) => !isHiddenPublicMenuItem(slug)),
+);

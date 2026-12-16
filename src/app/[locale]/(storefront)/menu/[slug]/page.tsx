@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { containerClass, Section } from "@/components/ui/section";
 import { AddToCart } from "@/features/cart/add-to-cart";
 import { DishCard } from "@/features/menu/dish-card";
+import { PhotoCredit } from "@/features/menu/photo-credit";
 import { DishPhoto } from "@/features/menu/dish-photo";
 import { FavoriteButton } from "@/features/menu/favorites";
 import { getCategories, getMenu } from "@/features/menu/menu-source";
@@ -48,7 +49,12 @@ export default async function DishPage({ params }: Props) {
             ← {category?.name}
           </Link>
           <div className={item.image ? "mt-4 grid gap-10 lg:grid-cols-[1.15fr_1fr]" : "mt-4 max-w-2xl"}>
-            <DishPhoto item={item} sizes="(min-width: 1024px) 570px, 100vw" priority />
+            {item.image && (
+              <div>
+                <DishPhoto item={item} sizes="(min-width: 1024px) 570px, 100vw" priority />
+                <PhotoCredit item={item} locale={locale} />
+              </div>
+            )}
             <div>
               <div className="flex items-start justify-between gap-3">
                 <h1 className="text-[clamp(2rem,4.2vw,4rem)] font-extrabold leading-tight tracking-tight wrap-anywhere">{item.name}</h1>
